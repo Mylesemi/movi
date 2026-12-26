@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v2.0.0 · Family Motion Arcade</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v2.1.0 · Family Motion Arcade</title><style>
 :root{font-family:system-ui,'Noto Sans KR',sans-serif;color:#f5f7ff;background:#0c1530}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 80% 0%,#263d73,#0c1530 60%)}button,input,select{font:inherit}button{border:0;border-radius:15px;padding:12px 18px;background:#4fe0cb;color:#062b37;font-weight:800;cursor:pointer}button:disabled{opacity:.45}button.secondary{background:#26385c;color:white}button.warn{background:#f6b657}header{max-width:1100px;margin:auto;padding:20px 20px 6px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:1000;font-size:30px;letter-spacing:-1px;color:#6cefe0}.brand small{font-size:11px;letter-spacing:1px;color:#a8b7d9;display:block}main{max-width:1100px;margin:auto;padding:12px 20px 28px}.panel{background:#172646;border:1px solid #354b77;border-radius:22px;padding:20px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}.hero h1{font-size:clamp(25px,4vw,43px);margin:8px 0}.muted{color:#b5c5e1;line-height:1.55}.tag{display:inline-block;color:#77f0df;background:#183c4c;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700}.hero-art{text-align:center;font-size:clamp(75px,14vw,155px);filter:drop-shadow(0 8px 30px #f9cf5360)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.game-card{background:#1a2a4b;border:1px solid #405580;border-radius:20px;padding:20px;min-height:150px}.game-card .emoji{font-size:42px}.game-card h3{margin:8px 0 4px}.game-card p{font-size:13px;color:#b5c5e1;margin:0}.game-card.disabled{opacity:.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}input,select{border:1px solid #4b638e;border-radius:12px;padding:10px;background:#0c1933;color:white;max-width:100%}.profiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile{background:#293b62;color:#fff}.profile.active{outline:2px solid #56e6d2;background:#24576a}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.stage{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#08172e;border:1px solid #4d648d}.stage video{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:1}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-size:clamp(12px,2vw,20px);font-weight:900;text-shadow:0 2px 8px #000}.overlay{position:absolute;inset:0;background:#07142bcc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:12px}.overlay h2{font-size:clamp(22px,4vw,38px);margin:0}.overlay p{max-width:420px;margin:0;color:#d3e2f7}.side{display:flex;flex-direction:column;gap:12px}.side .panel{padding:16px}.side h3{margin:0 0 10px}.status{color:#fbd38a;font-size:13px}.leader{padding-left:22px;color:#dbe8fc}.leader li{padding:4px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px}.footer{font-size:12px;color:#a3b6d6;margin-top:20px;line-height:1.6}#calib{font-size:13px;color:#9df6e4}@media(max-width:740px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:14px}}@media(max-width:440px){.cards,.side{grid-template-columns:1fr}.game-card{min-height:115px}}
 #diagPanel{margin-top:14px}#diagPanel .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.metric{background:#0e1b38;padding:12px;border-radius:12px}.metric strong{display:block;font-size:22px;color:#69ebd9}.metric span{font-size:12px;color:#b5c5e1}#diagPanel details{margin-top:12px}#diagPanel summary{cursor:pointer}#diagPanel .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#diagLog{font-size:12px;max-height:130px;overflow:auto;color:#b5c5e1;white-space:pre-wrap}@media(max-width:650px){#diagPanel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #arena{min-width:0}
@@ -113,9 +113,29 @@ html:not(.home-camera) #collectionBtn{display:none}#collectionBtn{font-size:17px
 #arena #overlay.celebrate{background:linear-gradient(#07142b22,#07142b55 40%,#07142bdd);justify-content:flex-end;padding-bottom:6%}
 @media(orientation:landscape){html.home-camera main>.footer{display:none!important}html.home-camera #home #playCards .beast-card{background:linear-gradient(145deg,#8e4692ed,#2d337def);border-color:#ffe18d}}
 @media(orientation:portrait) and (max-width:600px){#home #playCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#home #playCards .game-card{padding:6px;min-height:100px;text-align:center}#home #playCards h3{font-size:11px}#home #playCards p{font-size:11px}}
-</style></head><body><header><div class="brand">MOVI <small>MOVE · PLAY · TOGETHER</small></div><div class="row"><button id="collectionBtn" class="secondary" aria-label="수집 도감" title="수집 도감">🏆</button><button id="immersiveHome" class="secondary" aria-label="전체 화면" title="전체 화면">⛶</button><span id="camStatus" class="tag" aria-live="polite">● 카메라 준비 중</span><button id="motionToggle" class="secondary" aria-label="카메라 켜기">📷 카메라 켜기</button></div></header><main>
-<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card"><div class="emoji">👾</div><h3>MONSTER</h3><p>몬스터 퇴치 대작전</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>과일 먹기</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>둘이 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>DUO MUNCH</h3><p>둘이 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
-<section id="play" class="hidden"><div class="game-head"><button id="backBtn" class="secondary" aria-label="홈">←</button><strong id="gameTitle">⭐ STAR CATCH</strong><label class="playerPick">👤 <select id="playerPick" aria-label="플레이어 선택"></select></label></div><div class="setup-row"><label id="playModeLabel">방식 <select id="playMode"><option value="solo">1인 플레이</option><option value="duo">2인 대결</option><option value="coop">2인 가족 협동</option></select></label><label id="difficultyLabel">난이도 <select id="difficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="partnerProfileLabel" class="hidden">오른쪽 플레이어 <select id="partnerPick" aria-label="오른쪽 플레이어"></select></label><label id="partnerLabel" class="hidden" for="partnerDifficulty">오른쪽 <select class="hidden" id="partnerDifficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="learnAgeLabel">영어 <select id="learnAge"><option value="3">입문 · 3세</option><option value="5">확장 · 5세</option></select></label></div><details id="adventureMap" class="panel hidden"><summary>🌈 스테이지 <span id="adventureMapProgress" class="tag"></span></summary><div id="questCollection" aria-label="획득한 보상"></div><div id="adventureStages" class="stage-grid"></div></details><div id="arena"><div id="viewBar"><button class="secondary" id="quickHome" aria-label="홈">⌂ 홈</button><button class="secondary" id="quickPause" aria-label="일시정지">일시정지</button><button class="secondary hidden" id="quickRepeat">🔊</button><button class="secondary" id="quickFull" aria-label="전체 화면" title="전체 화면">⛶</button><button class="secondary" id="motionOff" title="카메라 끄고 홈" aria-label="카메라 끄기">⏻</button></div><div id="rotateHint">↻ 기기를 가로로 돌려요</div><div class="stage" id="stage"><video id="video" playsinline autoplay muted></video><canvas id="canvas" width="960" height="540"></canvas><div class="hud"><span id="score">⭐ 0점</span><span id="timer">⏱ 60초</span></div><div class="overlay" id="overlay"><h2 id="overlayTitle">별을 잡아라! ⭐</h2><p id="overlayDesc">손으로 별을 잡아요.</p><button id="startBtn">시작 ▶</button><button id="skipReach" class="secondary hidden">건너뛰기</button><button id="cancelAuto" class="secondary hidden">⚙ 설정</button></div></div></div><div class="hidden" aria-hidden="true"><select id="gameType"><option value="star">⭐ STAR CATCH</option><option value="monster">👾 몬스터 퇴치 대작전</option><option value="balloon">🎈 BALLOON POP</option><option value="meteor">☄️ METEOR DODGE</option><option value="adventure">🌈 RAINBOW QUEST · 스토리</option><option value="munch">🍓 FRUIT MUNCH</option><option value="dance">🕺 POSE PARTY</option><option value="find">🍎 FIND IT! · 영어</option><option value="move">🙌 MOVE IT! · 영어</option><option value="story">🦊 MAGIC ADVENTURE · 스토리</option></select><button id="pauseBtn" disabled>일시정지</button><button id="repeatEnglish">영어 다시 듣기</button><span id="calib"></span><span id="perf"></span><span id="latency"></span><div id="tracking" hidden></div></div><details id="parentSettings" class="panel"><summary>⚙️ 설정 · 기록</summary><div class="setup-extra"><div><h3>플레이어</h3><div class="profiles" id="profiles"></div><div class="row"><input id="newName" maxlength="12" placeholder="이름 입력"><button id="addProfile" class="secondary">추가</button></div></div><div><h3>🏆 최고 기록</h3><ol id="leaderboard" class="leader"></ol></div></div><div class="row"><button id="fullBtn" class="secondary">⛶ 전체 화면</button><button id="wideBtn" class="secondary" aria-pressed="true">↻ 가로 모드</button><button id="calibrateBtn" class="secondary">활동 범위 보정</button><button id="restartBtn" class="secondary">다시 시작</button><label for="autoStart">자동 시작</label><input id="autoStart" type="checkbox" checked><label for="adaptiveAssist">자동 난이도</label><input id="adaptiveAssist" type="checkbox" checked><label for="voiceKo">한국어 안내</label><input id="voiceKo" type="checkbox" checked><label for="soundEffects">효과음</label><input id="soundEffects" type="checkbox" checked><label for="autoTimePause">인식 없으면 시간 정지</label><input id="autoTimePause" type="checkbox" checked></div><details class="diagnostics"><summary>카메라 진단</summary><section id="diagPanel"><div class="row between"><div><h3 style="margin:0">📊 MOVI Motion Lab · 실기기 진단</h3><p class="muted small" style="margin:5px 0">카메라 모드에서만 실제 인식 성능을 측정합니다.</p></div><span id="diagState" class="tag">대기</span></div><div class="metrics"><div class="metric"><strong id="diagRender">—</strong><span>화면 렌더 FPS</span></div><div class="metric"><strong id="diagInfer">—</strong><span>손 인식 FPS</span></div><div class="metric"><strong id="diagMs">—</strong><span>추론 시간 p50 / p95 (ms)</span></div><div class="metric"><strong id="diagCoverage">—</strong><span>손 인식 유지율 (관측 프레임)</span></div><div class="metric"><strong id="diagPose">—</strong><span>2인 포즈 감지율</span></div><div class="metric"><strong id="diagUnknown">—</strong><span>소유자 불명 손 비율</span></div><div class="metric"><strong id="diagLoss">0</strong><span>인식 끊김 횟수</span></div><div class="metric"><strong id="diagMistake">0</strong><span>수동 표시 오판정 횟수</span></div></div><p class="muted small">추론 시간은 AI 처리 시간이며 화면에 반응하기까지의 전체 지연시간이 아닙니다. 오판정률은 자동으로 알 수 없어 실제 사용자가 직접 표시해야 합니다.</p><div class="actions"><button id="diagMistakeBtn" class="warn">⚠️ 방금 오판정 표시</button><button id="diagExportBtn" class="secondary">CSV 결과 내보내기</button><button id="diagResetBtn" class="secondary">측정 초기화</button></div><details><summary>측정 조건 및 최근 이벤트</summary><p id="diagInfo" class="muted small"></p><div id="diagLog"></div></details></section></details><p class="muted small">카메라 영상은 기기 안에서 처리돼요.</p></details></section>
+
+.wideSwitch{white-space:nowrap;font-size:13px;line-height:1.15;padding:8px 11px;min-height:34px;border-radius:12px;border:1px solid #70f6db87;color:#bafff2!important;background:#11464eeb!important}
+.wideSwitch[aria-pressed=true]{color:#052d35!important;background:#6cf3da!important}
+#wideStatus{position:fixed;top:max(55px,calc(45px + env(safe-area-inset-top)));left:50%;transform:translateX(-50%);border-radius:16px;background:#06172bf5;border:1px solid #99ffea6b;z-index:5000;padding:10px 16px;text-align:center;color:white;pointer-events:none;font-size:14px;width:max-content;max-width:90vw}
+#arena.expanded #rotateHint{display:none}
+@media(max-width:650px){
+ header .brand small{display:none}header .brand{font-size:21px}
+ header .row{gap:4px;justify-content:flex-end}
+ header #camStatus{display:none}
+ header .row button,#arena.expanded #viewBar button{min-height:34px;font-size:12px;padding:6px 8px}
+ #arena.expanded #viewBar{gap:4px}
+ #arena.expanded #viewBar #quickRepeat,#arena.expanded #viewBar #motionOff{padding:6px}
+ #arena.expanded #viewBar #quickWide{padding:6px 7px}
+}
+@media(max-width:370px){
+ header{padding-inline:6px}header .row button{padding-inline:5px}
+ #arena.expanded #viewBar button{padding-inline:5px;font-size:11px}
+}
+.beast-card canvas{width:auto;height:clamp(37px,6vw,58px);display:block;margin:auto}
+@media(orientation:landscape){html.home-camera #home #playCards .beast-card canvas{height:clamp(24px,7dvh,50px)}}
+</style></head><body><header><div class="brand">MOVI <small>MOVE · PLAY · TOGETHER</small></div><div class="row"><button id="collectionBtn" class="secondary" aria-label="수집 도감" title="수집 도감">🏆</button><button id="homeWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="immersiveHome" class="secondary" aria-label="전체 화면" title="전체 화면">⛶</button><span id="camStatus" class="tag" aria-live="polite">● 카메라 준비 중</span><button id="motionToggle" class="secondary" aria-label="카메라 켜기">📷 카메라 켜기</button></div></header><div id="wideStatus" role="status" hidden></div><main>
+<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card"><canvas id="beastIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MONSTER</h3><p>몬스터 퇴치 대작전</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>과일 먹기</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>둘이 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>DUO MUNCH</h3><p>둘이 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
+<section id="play" class="hidden"><div class="game-head"><button id="backBtn" class="secondary" aria-label="홈">←</button><strong id="gameTitle">⭐ STAR CATCH</strong><label class="playerPick">👤 <select id="playerPick" aria-label="플레이어 선택"></select></label></div><div class="setup-row"><label id="playModeLabel">방식 <select id="playMode"><option value="solo">1인 플레이</option><option value="duo">2인 대결</option><option value="coop">2인 가족 협동</option></select></label><label id="difficultyLabel">난이도 <select id="difficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="partnerProfileLabel" class="hidden">오른쪽 플레이어 <select id="partnerPick" aria-label="오른쪽 플레이어"></select></label><label id="partnerLabel" class="hidden" for="partnerDifficulty">오른쪽 <select class="hidden" id="partnerDifficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="learnAgeLabel">영어 <select id="learnAge"><option value="3">입문 · 3세</option><option value="5">확장 · 5세</option></select></label></div><details id="adventureMap" class="panel hidden"><summary>🌈 스테이지 <span id="adventureMapProgress" class="tag"></span></summary><div id="questCollection" aria-label="획득한 보상"></div><div id="adventureStages" class="stage-grid"></div></details><div id="arena"><div id="viewBar"><button class="secondary" id="quickHome" aria-label="홈">⌂ 홈</button><button class="secondary" id="quickPause" aria-label="일시정지">일시정지</button><button class="secondary hidden" id="quickRepeat">🔊</button><button id="quickWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button class="secondary" id="quickFull" aria-label="전체 화면" title="전체 화면">⛶</button><button class="secondary" id="motionOff" title="카메라 끄고 홈" aria-label="카메라 끄기">⏻</button></div><div id="rotateHint">↻ 기기를 가로로 돌려요</div><div class="stage" id="stage"><video id="video" playsinline autoplay muted></video><canvas id="canvas" width="960" height="540"></canvas><div class="hud"><span id="score">⭐ 0점</span><span id="timer">⏱ 60초</span></div><div class="overlay" id="overlay"><h2 id="overlayTitle">별을 잡아라! ⭐</h2><p id="overlayDesc">손으로 별을 잡아요.</p><button id="startBtn">시작 ▶</button><button id="skipReach" class="secondary hidden">건너뛰기</button><button id="cancelAuto" class="secondary hidden">⚙ 설정</button></div></div></div><div class="hidden" aria-hidden="true"><select id="gameType"><option value="star">⭐ STAR CATCH</option><option value="monster">👾 몬스터 퇴치 대작전</option><option value="balloon">🎈 BALLOON POP</option><option value="meteor">☄️ METEOR DODGE</option><option value="adventure">🌈 RAINBOW QUEST · 스토리</option><option value="munch">🍓 FRUIT MUNCH</option><option value="dance">🕺 POSE PARTY</option><option value="find">🍎 FIND IT! · 영어</option><option value="move">🙌 MOVE IT! · 영어</option><option value="story">🦊 MAGIC ADVENTURE · 스토리</option></select><button id="pauseBtn" disabled>일시정지</button><button id="repeatEnglish">영어 다시 듣기</button><span id="calib"></span><span id="perf"></span><span id="latency"></span><div id="tracking" hidden></div></div><details id="parentSettings" class="panel"><summary>⚙️ 설정 · 기록</summary><div class="setup-extra"><div><h3>플레이어</h3><div class="profiles" id="profiles"></div><div class="row"><input id="newName" maxlength="12" placeholder="이름 입력"><button id="addProfile" class="secondary">추가</button></div></div><div><h3>🏆 최고 기록</h3><ol id="leaderboard" class="leader"></ol></div></div><div class="row"><button id="fullBtn" class="secondary">⛶ 전체 화면</button><button id="wideBtn" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="calibrateBtn" class="secondary">활동 범위 보정</button><button id="restartBtn" class="secondary">다시 시작</button><label for="autoStart">자동 시작</label><input id="autoStart" type="checkbox" checked><label for="adaptiveAssist">자동 난이도</label><input id="adaptiveAssist" type="checkbox" checked><label for="voiceKo">한국어 안내</label><input id="voiceKo" type="checkbox" checked><label for="soundEffects">효과음</label><input id="soundEffects" type="checkbox" checked><label for="autoTimePause">인식 없으면 시간 정지</label><input id="autoTimePause" type="checkbox" checked></div><details class="diagnostics"><summary>카메라 진단</summary><section id="diagPanel"><div class="row between"><div><h3 style="margin:0">📊 MOVI Motion Lab · 실기기 진단</h3><p class="muted small" style="margin:5px 0">카메라 모드에서만 실제 인식 성능을 측정합니다.</p></div><span id="diagState" class="tag">대기</span></div><div class="metrics"><div class="metric"><strong id="diagRender">—</strong><span>화면 렌더 FPS</span></div><div class="metric"><strong id="diagInfer">—</strong><span>손 인식 FPS</span></div><div class="metric"><strong id="diagMs">—</strong><span>추론 시간 p50 / p95 (ms)</span></div><div class="metric"><strong id="diagCoverage">—</strong><span>손 인식 유지율 (관측 프레임)</span></div><div class="metric"><strong id="diagPose">—</strong><span>2인 포즈 감지율</span></div><div class="metric"><strong id="diagUnknown">—</strong><span>소유자 불명 손 비율</span></div><div class="metric"><strong id="diagLoss">0</strong><span>인식 끊김 횟수</span></div><div class="metric"><strong id="diagMistake">0</strong><span>수동 표시 오판정 횟수</span></div></div><p class="muted small">추론 시간은 AI 처리 시간이며 화면에 반응하기까지의 전체 지연시간이 아닙니다. 오판정률은 자동으로 알 수 없어 실제 사용자가 직접 표시해야 합니다.</p><div class="actions"><button id="diagMistakeBtn" class="warn">⚠️ 방금 오판정 표시</button><button id="diagExportBtn" class="secondary">CSV 결과 내보내기</button><button id="diagResetBtn" class="secondary">측정 초기화</button></div><details><summary>측정 조건 및 최근 이벤트</summary><p id="diagInfo" class="muted small"></p><div id="diagLog"></div></details></section></details><p class="muted small">카메라 영상은 기기 안에서 처리돼요.</p></details></section>
 <p class="footer"><a href="https://mylesemi.github.io/pmj.log/" aria-label="plog 홈으로" style="display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem .25rem .3rem;min-height:32px;border:1px solid #d5e5c3;border-radius:999px;background:#fffdf5;color:#173a12;font:700 13px/1 system-ui, sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0"><img src="https://mylesemi.github.io/pmj.log/assets/plog-mark.png" width="22" height="22" alt=""> plog</a></p></main><div id="gestureScroll" class="hidden"><button id="gestUp" aria-label="스크롤 위로">▲</button><button id="gestDown" aria-label="스크롤 아래로">▼</button></div><div id="motionCursor" class="hidden" aria-hidden="true"><canvas id="gestureHandShape" width="48" height="48"></canvas></div><div id="gestureChoice" class="hidden" role="dialog" aria-label="모션 선택"><div class="panel"><h3 id="gestureChoiceTitle">선택하세요</h3><div id="gestureChoiceOptions"></div><button class="secondary" id="gestureChoiceClose">닫기</button></div></div>
 <script type="module">
 const $=id=>document.getElementById(id), W=960,H=540, canvas=$('canvas'),ctx=canvas.getContext('2d'),video=$('video');
@@ -206,15 +226,40 @@ function cameraErrorHelp(e){
 
 const arena=$('arena'), orientationAPI=screen.orientation;
 let viewToken=0,nativePending=false,autoFullAttempted=false;
-function setWide(wide){
- arena.classList.toggle('wide',wide);
- $('wideBtn').setAttribute('aria-pressed',String(wide));
- $('wideBtn').textContent=wide?'↻ 가로 모드 ✓':'↻ 가로 모드';
- if(!wide)try{orientationAPI?.unlock?.()}catch{}
+// Only show a lock once the device has actually accepted it.
+let landscapeLocked=false,lockPending=false,noticeTimer;
+function syncWideButtons(){
+ for(const button of document.querySelectorAll('.wideSwitch')){
+  button.setAttribute('aria-pressed',String(landscapeLocked));
+  button.textContent=landscapeLocked?'↻ 자동 회전':'↻ 가로 모드';
+  button.title=landscapeLocked?'가로 고정 해제':'가로 모드로 전환';
+ }
+}
+function orientationNotice(message){
+ const el=$('wideStatus');el.textContent=message;el.hidden=false;clearTimeout(noticeTimer);
+ noticeTimer=setTimeout(()=>el.hidden=true,3500)
+}
+function unlockLandscape(){
+ try{orientationAPI?.unlock?.()}catch{}
+ landscapeLocked=false;syncWideButtons()
+}
+async function toggleLandscape(){
+ if(lockPending)return;
+ if(landscapeLocked){unlockLandscape();orientationNotice('자동 회전으로 돌아왔어요.');return}
+ lockPending=true;
+ try{
+  await requestImmersive();
+  if(!orientationAPI?.lock)throw Error('unsupported');
+  await orientationAPI.lock('landscape');
+  landscapeLocked=true;syncWideButtons();
+ }catch{
+  orientationNotice(innerWidth>innerHeight?'가로 화면이에요. 이 브라우저에서는 방향을 고정할 수 없어요.':'자동 회전을 켜고 기기를 가로로 돌려 주세요.')
+ }finally{lockPending=false}
 }
 function nativeFullscreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function syncNativeFullscreen(){
  const active=nativeFullscreen();
+ if(!active&&landscapeLocked)unlockLandscape();
  document.documentElement.classList.toggle('native-full',active);
  $('fullBtn').textContent=active?'⛶ 창 모드':'⛶ 전체 화면';
  syncViewportOrientation();
@@ -234,20 +279,20 @@ async function exitImmersive(){
 }
 // A real tap may grant native fullscreen; a motion-generated synthetic click cannot.
 document.addEventListener('click',e=>{
- if(!e.isTrusted||autoFullAttempted||nativeFullscreen()||e.target?.closest?.('#immersiveHome,#quickFull,#fullBtn,#wideBtn'))return;
+ if(!e.isTrusted||autoFullAttempted||nativeFullscreen()||e.target?.closest?.('#immersiveHome,#quickFull,#fullBtn,.wideSwitch'))return;
  autoFullAttempted=true;requestImmersive();
 },true);
-async function expand(wide=true,lockOrientation=false){
+async function expand(){
  const token=++viewToken;
  arena.classList.add('expanded');dockGesture(true);
  document.documentElement.classList.add('inGame');
- setWide(wide);
+ arena.classList.add('wide');
  await requestImmersive();
- if(token===viewToken){try{if(wide&&lockOrientation)await orientationAPI?.lock?.('landscape');else orientationAPI?.unlock?.()}catch{} syncViewportOrientation()}
+ if(token===viewToken)syncViewportOrientation()
 }
 function collapse(){
  arena.classList.toggle('session-controls',state!=='idle');++viewToken;
- setWide(false);
+ arena.classList.remove('wide');
  arena.classList.remove('expanded');dockGesture(false);
  document.documentElement.classList.remove('inGame');
  syncNativeFullscreen();
@@ -256,7 +301,7 @@ for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEve
 $('immersiveHome').onclick=()=>requestImmersive();
 $('quickFull').onclick=()=>requestImmersive();
 $('fullBtn').onclick=()=>nativeFullscreen()?exitImmersive():expand();
-$('wideBtn').onclick=()=>arena.classList.contains('wide')?setWide(false):expand(true,true);
+document.querySelectorAll('.wideSwitch').forEach(button=>button.onclick=toggleLandscape);syncWideButtons();
 function syncPause(){
  arena.classList.toggle('session-controls',state!=='idle');$('quickPause').disabled=$('pauseBtn').disabled;
  $('quickPause').textContent=$('pauseBtn').textContent;
@@ -269,7 +314,7 @@ function cameraPoint(p){
  const rect=$('stage').getBoundingClientRect(),sw=rect.width||W,sh=rect.height||H,scale=Math.max(sw/w,sh/h);
  return {x:W/2+(.5-p.x)*w*scale*W/sw,y:H/2+(p.y-.5)*h*scale*H/sh};
 }
-async function begin(){if(cameraStarting)return;motionEnabled=true;dockVideo(false);updateMotionUI();if(!arena.classList.contains("expanded")||!arena.classList.contains('wide'))expand(true);cameraStarting=true;const epoch=++cameraEpoch;mode='camera';const requestEpoch=cameraEpoch;$('startBtn').disabled=true;try{if(!handLandmarker)await initCamera(epoch);else if(!stream){const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(epoch!==cameraEpoch){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;video.srcObject=stream;await video.play();$('camStatus').textContent='● 카메라 켜짐'}if(prepLoad)await prepLoad;if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker&&faceFactory){$('overlayDesc').textContent='입 움직임 인식 모델을 준비하고 있어요…';await faceFactory()}if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker)throw Error('입 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');if(needsPose()&&!poseLandmarker&&poseFactory)await poseFactory();if(requestEpoch!==cameraEpoch)return;if(($('gameType').value==='meteor'||isDance())&&!poseLandmarker)throw Error('전신 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');reach=[null,null];reset();diagReset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';showOverlay('','',false);$('tracking').textContent='손을 카메라에 보여주세요';if(!isLearn()&&$('gameType').value!=='meteor'&&!isMunch()&&!isDance()){if(restoreReach()){reset();state='playing';$('pauseBtn').disabled=false;showOverlay('','',false)}else startReach();}}catch(e){console.error(e);motionEnabled=false;stopCamera();state='idle';showOverlay('카메라 실행 실패',cameraErrorHelp(e),true)}finally{cameraStarting=false;$('startBtn').disabled=false;updateMotionUI();}}
+async function begin(){if(cameraStarting)return;motionEnabled=true;dockVideo(false);updateMotionUI();if(!arena.classList.contains("expanded")||!arena.classList.contains('wide'))expand();cameraStarting=true;const epoch=++cameraEpoch;mode='camera';const requestEpoch=cameraEpoch;$('startBtn').disabled=true;try{if(!handLandmarker)await initCamera(epoch);else if(!stream){const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(epoch!==cameraEpoch){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;video.srcObject=stream;await video.play();$('camStatus').textContent='● 카메라 켜짐'}if(prepLoad)await prepLoad;if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker&&faceFactory){$('overlayDesc').textContent='입 움직임 인식 모델을 준비하고 있어요…';await faceFactory()}if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker)throw Error('입 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');if(needsPose()&&!poseLandmarker&&poseFactory)await poseFactory();if(requestEpoch!==cameraEpoch)return;if(($('gameType').value==='meteor'||isDance())&&!poseLandmarker)throw Error('전신 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');reach=[null,null];reset();diagReset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';showOverlay('','',false);$('tracking').textContent='손을 카메라에 보여주세요';if(!isLearn()&&$('gameType').value!=='meteor'&&!isMunch()&&!isDance()){if(restoreReach()){reset();state='playing';$('pauseBtn').disabled=false;showOverlay('','',false)}else startReach();}}catch(e){console.error(e);motionEnabled=false;stopCamera();state='idle';showOverlay('카메라 실행 실패',cameraErrorHelp(e),true)}finally{cameraStarting=false;$('startBtn').disabled=false;updateMotionUI();}}
 $('startBtn').onclick=()=>{cancelAutoStart();if(isAdventure()&&state==='ended'&&adventureIndex===motionStages.length-1){adventureIndex=0;renderAdventureMap()}if(isAdventure()&&['stageclear','stageretry'].includes(state)){if(state==='stageclear')adventureIndex=Math.min(adventureIndex+1,motionStages.length-1);if(mode==='camera'&&!stream){state='idle';begin();return}reset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';$('startBtn').textContent='시작 ▶';renderAdventureMap();showOverlay('','',false);return}if(state==='paused'){if(mode==='camera'&&!stream){resumeExistingRound();return}state='playing';lostSince=0;lastTime=0;showOverlay('','',false);$('startBtn').textContent='시작 ▶';$('pauseBtn').textContent='일시정지';return}begin()};$('restartBtn').onclick=()=>{if(state==='calibration'){endReach();return}if(state==='idle'||state==='ended'||state==='stageclear'||state==='stageretry'){if(isAdventure()){state='idle';retainCamera();showAdventureIntro();return}showOverlay('다시 시작','다시 시작하세요.',true)}else{reset();diagReset();state='playing';showOverlay('','',false)}};$('pauseBtn').onclick=()=>{if(state==='playing'){state='paused';if('speechSynthesis' in window)speechSynthesis.cancel();pauseReason='manual';showOverlay('일시정지','',true);$('startBtn').textContent='계속하기';$('pauseBtn').textContent='계속하기'}else if(state==='paused'){$('startBtn').click()}};
 
 function trackHands(raw,now){const used=new Set();const next=[];for(const pt of raw){let best=-1,dist=115;for(let i=0;i<tracks.length;i++){if(used.has(i))continue;const t=tracks[i],d=Math.hypot(t.x-pt.x,t.y-pt.y);if(d<dist){best=i;dist=d}}if(best>=0){used.add(best);const t=tracks[best];next.push({id:t.id,owner:pt.owner!==undefined?pt.owner:t.owner,x:t.x*.3+pt.x*.7,y:t.y*.3+pt.y*.7,seen:now})}else next.push({id:++balloonSeq,owner:pt.owner!==undefined?pt.owner:(pt.x<splitX?0:1),x:pt.x,y:pt.y,seen:now})}tracks=next;return next}
@@ -540,6 +585,7 @@ function refreshRotationTracking(){
 }
 function syncViewportOrientation(){
  const landscape=innerWidth>innerHeight;
+ if(landscape&&viewportLandscape===false)$('wideStatus').hidden=true;
  document.documentElement.classList.toggle('landscape-view',landscape);
  if(viewportLandscape!==null&&viewportLandscape!==landscape)refreshRotationTracking();
  viewportLandscape=landscape;updateMotionUI();
@@ -834,7 +880,7 @@ function monsterFinish(win,now){
  $('startBtn').textContent='다시 도전 ▶';retainCamera()
 }
 function beastXY(){
- const b=battle;return {x:480+Math.sin(b.t*1.6)*(b.stage===2?58:175),y:238+Math.sin(b.t*2.8)*25}
+ const b=battle;return {x:480+Math.sin(b.t*1.6)*(b.stage===2?58:175),y:253+Math.sin(b.t*2.8)*(b.stage===2?8:19)}
 }
 function updateBattle(now,dt){
  const b=battle;b.t+=dt;
@@ -886,24 +932,144 @@ function updateBattle(now,dt){
  }
  $('score').textContent='💗 '+b.hearts+'  ·  '+(b.stage+1)+' / 3'
 }
-function paintBeast(b,x,y){
- ctx.save();ctx.translate(x,y);const s=(b.stage===2?1.32:.91)*(b.t<b.hurt?.86:1);
- ctx.scale(s,s*(1+Math.sin(b.t*5)*.045));ctx.lineWidth=5;ctx.strokeStyle='#271b4b';
- const ink=['#7bb943','#168eb8','#9157df'][b.stage];
- function oval(x,y,w,h,c,tilt=0){ctx.beginPath();ctx.ellipse(x,y,w,h,tilt,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.stroke()}
- for(const d of [-1,1]){
-  oval(d*58,-45,16,37,'#ffcd6c',d*.45);oval(d*78,16,19,29,ink,-d*.7);
-  oval(d*43,61,24,11,ink)
+// Each creature is drawn in its own local coordinate system. Static paths are shared.
+const beastPaths=new Map();
+function paintBeast(b,x,y,c=ctx,icon=false){
+ const n=b.stage,t=b.t,king=n===2,water=n===1;
+ const charge=b.warn?clamp(1-(b.next-t)/2.2,0,1):0;
+ const hurt=Math.max(0,(b.hurt-t)/.16),beat=Math.sin(t*4.2),hop=Math.cos(t*3.1);
+ const tone=[
+  ['#fcffad','#a6ef52','#3dc17b','#126276','#163b4d','#fff8be','#ff9860'],
+  ['#ecffff','#65f6ff','#3688f2','#4542b9','#292458','#f5ffff','#ff85bc'],
+  ['#ffb1e4','#bb75ff','#7844cf','#44206f','#291438','#ffecce','#ff6384']
+ ][n];
+ const [rim,light,mid,low,ink,milk,pink]=tone;
+ function grad(g,cols){cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));return g}
+ const vertical=(a,z,...cols)=>grad(c.createLinearGradient(0,a,0,z),cols);
+ const glow=(u,v,r,...cols)=>grad(c.createRadialGradient(u,v,0,u,v,r),cols);
+ function fill(p,color,stroke,w=3){
+  if(color){c.fillStyle=color;c.fill(p)}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}
  }
- const grad=ctx.createLinearGradient(0,-65,0,64);grad.addColorStop(0,['#d8ff86','#7ff4ff','#edb7ff'][b.stage]);grad.addColorStop(1,ink);
- oval(0,0,82,67,b.hurt>b.t?'#fff':grad);
- for(const d of [-1,1]){
-  oval(d*30,-6,17,21,'#fff');oval(d*28,-3,6,10,'#271b4b');
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(d*28+3,-8,4,0,7);ctx.fill();
-  ctx.fillStyle='#ff9aac';ctx.beginPath();ctx.ellipse(d*53,17,10,6,0,0,7);ctx.fill()
+ function path(d,color,stroke,w){
+  if(!beastPaths.has(d))beastPaths.set(d,new Path2D(d));
+  fill(beastPaths.get(d),color,stroke,w)
  }
- oval(0,26,b.warn?20:10,b.warn?18:7,'#58264d');if(b.stage===2)labelAt('👑',0,-71,55);ctx.restore()
+ function oval(u,v,a,z,col,edge,w,rot=0){
+  c.beginPath();c.ellipse(u,v,a,z,rot,0,Math.PI*2);
+  if(col){c.fillStyle=col;c.fill()}
+  if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}
+ }
+ function twins(fn){for(const d of [-1,1]){c.save();c.scale(d,1);fn(d);c.restore()}}
+ function sparkle(u,v,s,col){
+  c.save();c.translate(u,v);c.scale(s,s);
+  path('M0 -1 Q.12 -.1 .85 0 Q.12 .1 0 1 Q-.12 .1 -.85 0 Q-.12 -.1 0 -1',col);c.restore()
+ }
+ const gold=()=>vertical(-105,-61,'#fffce2','#ffe470','#ff9e28','#fff393');
+ c.save();c.translate(x,y);c.lineCap='round';c.lineJoin='round';
+ const aspect=icon?1:clamp((W/H)*(canvas.clientHeight||H)/(canvas.clientWidth||W),.68,1.22);
+ const size=(icon?1:king?1.16:water?1.08:1.04)*(1+.055*charge);
+ c.scale(size*aspect,size);
+ if(!icon){
+  const aura=b.warn?'#ff7548':light;
+  oval(0,0,155,155,glow(0,0,155,aura+'77',aura+'39',aura+'00'));
+  if(b.warn){
+   c.save();c.rotate(t*.8);
+   c.setLineDash([19,9]);oval(0,0,111+27*(1-charge),111+27*(1-charge),null,'#ffb17d',3+charge*3);c.restore()
+  }
+  for(let j=0;j<8;j++){
+   const a=t*.45+j*2.4,r=100+20*Math.cos(j*5+t*2);
+   sparkle(Math.cos(a)*r,Math.sin(a)*r*.82,5+3*Math.sin(t*5+j),b.warn?'#ffe3a1':rim)
+  }
+ }
+ c.rotate(.045*Math.sin(2.5*t)+hurt*.12);
+ c.scale(1-.1*hurt+.022*beat,1+.08*hurt-.022*beat);
+ // Rear fins, petal ears and folding dragon wings.
+ twins(d=>{
+  c.translate(48,-7);c.rotate(.11*beat-.23*charge);
+  if(king){
+   c.rotate(Math.sin(6*t)*.18);
+   path('M-4 0 Q40 -75 97 -55 Q73 -35 88 7 Q64 -6 55 25 Q30 10 20 46 L-5 32Z',vertical(-59,35,'#ffd481','#ff6396','#8f2eb3'),ink,5);
+   path('M5 4 Q43 -57 94 -55 Q40 -70 -4 0 L0 20Z',light,ink,3);
+   path('M13 8 Q32 -17 55 23 M13 8 Q63 -33 86 5',null,'#762464',3);
+   oval(34,-31,6,6,'#ffdf81',ink,2)
+  }else if(water){
+   for(let j=0;j<3;j++){
+    c.save();c.rotate(j*.56-.92+Math.sin(t*5+j)*.08);
+    path('M3 -12 Q44 -29 70 -6 Q68 22 16 14Z',vertical(-22,18,'#ffe4ce','#ff8fbc','#b147bd'),ink,4);
+    path('M15 0 Q40 -6 59 -4',null,'#ffe8d9',3);c.restore()
+   }
+  }else{
+   path('M-16 -30 Q1 -66 39 -64 Q52 -19 16 -1Z',vertical(-65,-3,'#d3ff65','#39c973','#156373'),ink,5);
+   path('M-4 -28 Q12 -48 30 -54 Q31 -29 13 -20Z','#ffb684',ink,3)
+  }
+ });
+ // Feet and hands follow different phases of the bob.
+ twins(d=>{
+  oval(39,59+beat*4*d,22,14,vertical(46,75,milk,pink,low),ink,4,d*.12);
+  oval(45,58+beat*4*d,7,4,'#ffffff8c')
+ });
+ const silhouette=king?'M-79 8 C-87 -44 -44 -65 0 -65 C44 -65 87 -44 79 8 C96 59 35 72 0 70 C-35 72 -96 59 -79 8Z':water?'M0 -72 C48 -72 69 -36 70 0 C85 42 58 64 28 62 Q0 80 -28 62 C-58 64 -85 42 -70 0 C-69 -36 -48 -72 0 -72Z':'M-73 -3 Q-68 -64 -6 -63 Q58 -67 72 -8 C100 39 58 70 0 69 C-48 69 -99 46 -73 -3Z';
+ path(silhouette,glow(-24,-41,120,rim,light,mid,low),ink,5);
+ path(silhouette,null,'#ffffff63',1.8);
+ if(hurt)path(silhouette,'rgba(255,236,196,'+hurt*.5+')');
+ oval(-33,-43,16,6,'#ffffff85',null,0,-.39);oval(-51,-32,4,3,'#ffffff9c');
+ if(!king){
+  path('M-56 31 Q-40 15 -20 21 Q0 11 20 21 Q40 15 56 31 C54 75 -54 75 -56 31Z',vertical(13,64,'#fffef0',milk,water?'#8ee8ff':'#ffdb8a'));
+  if(water){
+   c.save();c.translate(0,-60);c.rotate(.09*hop);
+   path('M-27 5 C-10 -4 -24 -30 7 -38 Q-1 -26 12 -21 Q34 -10 26 7',vertical(-39,5,'#ffffff','#62ffff','#31bdeb'),ink,4);
+   path('M-11 -8 Q-5 -21 8 -12',null,'#fff',4);c.restore()
+  }else{
+   c.save();c.translate(0,-58);c.rotate(.13*Math.sin(t*3));
+   twins(d=>{c.rotate(d*.14);path('M0 0 Q-4 -36 46 -35 Q46 -3 0 0Z',vertical(-34,0,'#f3ff77','#85df37','#269652'),ink,4);
+    path('M2 -3 Q16 -19 32 -25',null,'#489d36',3)});
+   oval(0,-2,11,9,'#ffc751',ink,3);c.restore()
+  }
+ }else{
+  twins(()=>{
+   path('M43 -50 Q64 -54 68 -79 Q87 -55 63 -30Z',vertical(-76,-32,'#fff9e6','#ffd385','#f28140'),ink,4);
+   path('M59 -56 Q65 -52 73 -53',null,'#b35048',2)
+  });
+  path('M-61 30 Q0 55 61 30 L42 57 Q0 82 -42 57Z',vertical(26,70,'#ff779d','#ca1f61','#62134f'),ink,3);
+  path('M-55 36 Q0 66 55 36',null,'#ffdb71',5);
+  path('M0 40 L12 52 L0 65 L-12 52Z','#57f7ff','#ffd768',4);
+  c.save();c.rotate(-.13+beat*.04);
+  path('M-31 -58 L-40 -94 L-17 -82 L0 -106 L17 -82 L40 -94 L31 -58Z',gold(),ink,4);
+  for(const d of [-1,0,1])oval(d*39,d?-94:-105,5.5,5.5,'#ffeb88',ink,2.5);
+  path('M-32 -60 Q0 -68 32 -60',null,ink,11);path('M-32 -60 Q0 -68 32 -60',null,'#ffd650',6);
+  path('M0 -90 L9 -79 L0 -68 L-9 -79Z','#fd4269','#fff5c5',2.5);
+  sparkle(-19,-75,6,'#fff');c.restore()
+ }
+ twins(d=>{
+  c.save();c.translate(69,32+Math.sin(t*4+d)*6-charge*26);c.rotate(-.55+charge*.9);
+  oval(0,0,16,20,glow(-6,-7,31,rim,light,mid,low),ink,4);
+  oval(-4,-8,6,3,'#ffffff92');c.restore();
+  oval(49,16,12,6,'#ff78a4ba');oval(47,14,5,1.7,'#ffebe7cc');
+  for(let i=0;i<3;i++)oval(50+5*i,-25+6*i,3-i*.46,3-i*.46,milk);
+  c.translate(29,-6);
+  const blink=!icon&&Math.sin(t*2.4+n)>.986;
+  if(blink||hurt>.51){
+   path('M-14 2 Q0 -10 14 2',null,ink,5)
+  }else{
+   oval(0,0,18,22,'#fffdf5',ink,3.5);
+   const u=-2+d*3*Math.sin(t*1.6);
+   oval(u,1,13.5,18,vertical(-14,20,ink,'#222044',king?'#ff905c':mid));
+   oval(u,-2,10,12,'#17152f');oval(u-d*5,-9,5.5,5.5,'#fff');oval(u+d*6,6,2.8,2.8,'#fff');
+   if(b.warn||king)path('M-14 -21 Q-1 -23 13 -30',null,ink,4)
+  }
+ });
+ if(b.warn){
+  oval(0,21,14+charge*3,11+charge*5,'#491735',ink,3);
+  oval(0,25,10,6,'#ff6585');sparkle(0,19,5+charge*6,'#ffef97')
+ }else{
+  path('M-16 15 Q0 21 16 15 Q13 34 0 34 Q-13 34 -16 15Z','#471934',ink,3);
+  path('M-10 27 Q0 20 10 27 Q0 39 -10 27Z','#ff7997');
+  twins(()=>path('M7 18 L13 17 L10 23Z','#fff'))
+ }
+ c.restore()
 }
+paintBeast({stage:2,t:0,hurt:0,warn:false},160,113,$('beastIcon').getContext('2d'),true);
 function drawBattle(){
  const b=battle;if(!b)return;
  const {x,y}=beastXY(),warn=b.next-b.t<2.2;
@@ -911,7 +1077,7 @@ function drawBattle(){
  pill(480,89,420,31);pill(480,89,408,17,'#49335c');
  const hp=408*clamp(b.hp/b.max,0,1);if(hp>0)pill(276+hp/2,89,hp,17,warn?'#ff8266':'#77efd1');
  paintBeast(b,x,y);
- if(warn){const k=clamp((b.next-b.t)/2.2,0,1);ctx.beginPath();ctx.arc(x,y,105+90*k,0,7);ctx.strokeStyle='#ff856b';ctx.lineWidth=6;ctx.stroke();labelAt('⚠️ '+Math.ceil(b.next-b.t),x,y+108,31,colors[0])}
+ if(warn)labelAt('⚠️ '+Math.ceil(b.next-b.t),x,y+110,30,colors[0])
  for(const i of players()){
   const a=b.actors[i],cx=teamX(i);
   if(a.guard||a.ready>b.t||b.t<b.flash){
