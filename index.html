@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v2.3.0 · Family Motion Arcade</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta name="movi-version" content="3.0.0"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v2.3.0 · Family Motion Arcade</title><style>
 :root{font-family:system-ui,'Noto Sans KR',sans-serif;color:#f5f7ff;background:#0c1530}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 80% 0%,#263d73,#0c1530 60%)}button,input,select{font:inherit}button{border:0;border-radius:15px;padding:12px 18px;background:#4fe0cb;color:#062b37;font-weight:800;cursor:pointer}button:disabled{opacity:.45}button.secondary{background:#26385c;color:white}button.warn{background:#f6b657}header{max-width:1100px;margin:auto;padding:20px 20px 6px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:1000;font-size:30px;letter-spacing:-1px;color:#6cefe0}.brand small{font-size:11px;letter-spacing:1px;color:#a8b7d9;display:block}main{max-width:1100px;margin:auto;padding:12px 20px 28px}.panel{background:#172646;border:1px solid #354b77;border-radius:22px;padding:20px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}.hero h1{font-size:clamp(25px,4vw,43px);margin:8px 0}.muted{color:#b5c5e1;line-height:1.55}.tag{display:inline-block;color:#77f0df;background:#183c4c;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700}.hero-art{text-align:center;font-size:clamp(75px,14vw,155px);filter:drop-shadow(0 8px 30px #f9cf5360)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.game-card{background:#1a2a4b;border:1px solid #405580;border-radius:20px;padding:20px;min-height:150px}.game-card .emoji{font-size:42px}.game-card h3{margin:8px 0 4px}.game-card p{font-size:13px;color:#b5c5e1;margin:0}.game-card.disabled{opacity:.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}input,select{border:1px solid #4b638e;border-radius:12px;padding:10px;background:#0c1933;color:white;max-width:100%}.profiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile{background:#293b62;color:#fff}.profile.active{outline:2px solid #56e6d2;background:#24576a}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.stage{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#08172e;border:1px solid #4d648d}.stage video{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:1}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-size:clamp(12px,2vw,20px);font-weight:900;text-shadow:0 2px 8px #000}.overlay{position:absolute;inset:0;background:#07142bcc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:12px}.overlay h2{font-size:clamp(22px,4vw,38px);margin:0}.overlay p{max-width:420px;margin:0;color:#d3e2f7}.side{display:flex;flex-direction:column;gap:12px}.side .panel{padding:16px}.side h3{margin:0 0 10px}.status{color:#fbd38a;font-size:13px}.leader{padding-left:22px;color:#dbe8fc}.leader li{padding:4px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px}.footer{font-size:12px;color:#a3b6d6;margin-top:20px;line-height:1.6}#calib{font-size:13px;color:#9df6e4}@media(max-width:740px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:14px}}@media(max-width:440px){.cards,.side{grid-template-columns:1fr}.game-card{min-height:115px}}
 #diagPanel{margin-top:14px}#diagPanel .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.metric{background:#0e1b38;padding:12px;border-radius:12px}.metric strong{display:block;font-size:22px;color:#69ebd9}.metric span{font-size:12px;color:#b5c5e1}#diagPanel details{margin-top:12px}#diagPanel summary{cursor:pointer}#diagPanel .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#diagLog{font-size:12px;max-height:130px;overflow:auto;color:#b5c5e1;white-space:pre-wrap}@media(max-width:650px){#diagPanel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #arena{min-width:0}
@@ -137,9 +137,10 @@ html:not(.home-camera) #collectionBtn{display:none}#collectionBtn{font-size:17px
 #peopleReadout:empty{display:none}
 .setup-row{flex-wrap:wrap}
 </style></head><body><header><div class="brand">MOVI <small>MOVE · PLAY · TOGETHER</small></div><div class="row"><button id="collectionBtn" class="secondary" aria-label="수집 도감" title="수집 도감">🏆</button><button id="homeWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="immersiveHome" class="secondary" aria-label="전체 화면" title="전체 화면">⛶</button><span id="camStatus" class="tag" aria-live="polite">● 카메라 준비 중</span><button id="motionToggle" class="secondary" aria-label="카메라 켜기">📷 카메라 켜기</button></div></header><div id="wideStatus" role="status" hidden></div><main>
-<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card"><canvas id="beastIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MONSTER</h3><p>몬스터 퇴치 대작전</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>혼자 과일 연습</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>함께 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>FAMILY MUNCH</h3><p>1~4인 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
+<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card"><canvas id="beastIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MONSTER</h3><p>무지개 왕국 구출 · 5개 세계</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>혼자 과일 연습</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>함께 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>FAMILY MUNCH</h3><p>1~4인 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
 <section id="play" class="hidden"><div class="game-head"><button id="backBtn" class="secondary" aria-label="홈">←</button><strong id="gameTitle">⭐ STAR CATCH</strong><label class="playerPick">👤 <select id="playerPick" aria-label="플레이어 선택"></select></label></div><div class="setup-row"><span id="peopleReadout" role="status">인원 확인 중</span><label id="playModeLabel">방식 <select id="playMode"><option value="auto">자동 · 1~4인</option><option value="versus">자동 대결 · 최대 4인</option><option value="solo">1인 플레이</option><option value="duo">2인 대결</option><option value="coop">2인 가족 협동</option></select></label><label id="difficultyLabel">난이도 <select id="difficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="partnerProfileLabel" class="hidden">오른쪽 플레이어 <select id="partnerPick" aria-label="오른쪽 플레이어"></select></label><label id="partnerLabel" class="hidden" for="partnerDifficulty">오른쪽 <select class="hidden" id="partnerDifficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="learnAgeLabel">영어 <select id="learnAge"><option value="3">입문 · 3세</option><option value="5">확장 · 5세</option></select></label></div><details id="adventureMap" class="panel hidden"><summary>🌈 스테이지 <span id="adventureMapProgress" class="tag"></span></summary><div id="questCollection" aria-label="획득한 보상"></div><div id="adventureStages" class="stage-grid"></div></details><div id="arena"><div id="viewBar"><button class="secondary" id="quickHome" aria-label="홈">⌂ 홈</button><button class="secondary" id="quickPause" aria-label="일시정지">일시정지</button><button class="secondary hidden" id="quickRepeat">🔊</button><button id="quickWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button class="secondary" id="quickFull" aria-label="전체 화면" title="전체 화면">⛶</button><button class="secondary" id="motionOff" title="카메라 끄고 홈" aria-label="카메라 끄기">⏻</button></div><div id="rotateHint">↻ 기기를 가로로 돌려요</div><div class="stage" id="stage"><video id="video" playsinline autoplay muted></video><canvas id="canvas" width="960" height="540"></canvas><div class="hud"><span id="score">⭐ 0점</span><span id="timer">⏱ 60초</span></div><div class="overlay" id="overlay"><h2 id="overlayTitle">별을 잡아라! ⭐</h2><p id="overlayDesc">손으로 별을 잡아요.</p><button id="startBtn">시작 ▶</button><button id="skipReach" class="secondary hidden">건너뛰기</button><button id="cancelAuto" class="secondary hidden">⚙ 설정</button></div></div></div><div class="hidden" aria-hidden="true"><select id="gameType"><option value="star">⭐ STAR CATCH</option><option value="monster">👾 몬스터 퇴치 대작전</option><option value="balloon">🎈 BALLOON POP</option><option value="meteor">☄️ METEOR DODGE</option><option value="adventure">🌈 RAINBOW QUEST · 스토리</option><option value="munch">🍓 FRUIT MUNCH</option><option value="dance">🕺 POSE PARTY</option><option value="find">🍎 FIND IT! · 영어</option><option value="move">🙌 MOVE IT! · 영어</option><option value="story">🦊 MAGIC ADVENTURE · 스토리</option></select><button id="pauseBtn" disabled>일시정지</button><button id="repeatEnglish">영어 다시 듣기</button><span id="calib"></span><span id="perf"></span><span id="latency"></span><div id="tracking" hidden></div></div><details id="parentSettings" class="panel"><summary>⚙️ 설정 · 기록</summary><div class="setup-extra"><div><h3>플레이어</h3><div class="profiles" id="profiles"></div><div class="row"><input id="newName" maxlength="12" placeholder="이름 입력"><button id="addProfile" class="secondary">추가</button></div></div><div><h3>🏆 최고 기록</h3><ol id="leaderboard" class="leader"></ol></div></div><div class="row"><button id="fullBtn" class="secondary">⛶ 전체 화면</button><button id="wideBtn" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="calibrateBtn" class="secondary">활동 범위 보정</button><button id="restartBtn" class="secondary">다시 시작</button><label for="autoStart">자동 시작</label><input id="autoStart" type="checkbox" checked><label for="adaptiveAssist">자동 난이도</label><input id="adaptiveAssist" type="checkbox" checked><label for="voiceKo">한국어 안내</label><input id="voiceKo" type="checkbox" checked><label for="soundEffects">효과음</label><input id="soundEffects" type="checkbox" checked><label for="autoTimePause">인식 없으면 시간 정지</label><input id="autoTimePause" type="checkbox" checked></div><details class="diagnostics"><summary>카메라 진단</summary><section id="diagPanel"><div class="row between"><div><h3 style="margin:0">📊 MOVI Motion Lab · 실기기 진단</h3><p class="muted small" style="margin:5px 0">카메라 모드에서만 실제 인식 성능을 측정합니다.</p></div><span id="diagState" class="tag">대기</span></div><div class="metrics"><div class="metric"><strong id="diagRender">—</strong><span>화면 렌더 FPS</span></div><div class="metric"><strong id="diagInfer">—</strong><span>손 인식 FPS</span></div><div class="metric"><strong id="diagMs">—</strong><span>추론 시간 p50 / p95 (ms)</span></div><div class="metric"><strong id="diagCoverage">—</strong><span>손 인식 유지율 (관측 프레임)</span></div><div class="metric"><strong id="diagPose">—</strong><span>2인 포즈 감지율</span></div><div class="metric"><strong id="diagUnknown">—</strong><span>소유자 불명 손 비율</span></div><div class="metric"><strong id="diagLoss">0</strong><span>인식 끊김 횟수</span></div><div class="metric"><strong id="diagMistake">0</strong><span>수동 표시 오판정 횟수</span></div></div><p class="muted small">추론 시간은 AI 처리 시간이며 화면에 반응하기까지의 전체 지연시간이 아닙니다. 오판정률은 자동으로 알 수 없어 실제 사용자가 직접 표시해야 합니다.</p><div class="actions"><button id="diagMistakeBtn" class="warn">⚠️ 방금 오판정 표시</button><button id="diagExportBtn" class="secondary">CSV 결과 내보내기</button><button id="diagResetBtn" class="secondary">측정 초기화</button></div><details><summary>측정 조건 및 최근 이벤트</summary><p id="diagInfo" class="muted small"></p><div id="diagLog"></div></details></section></details><p class="muted small">카메라 영상은 기기 안에서 처리돼요.</p></details></section>
 <p class="footer"><a href="https://mylesemi.github.io/pmj.log/" aria-label="plog 홈으로" style="display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem .25rem .3rem;min-height:32px;border:1px solid #d5e5c3;border-radius:999px;background:#fffdf5;color:#173a12;font:700 13px/1 system-ui, sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0"><img src="https://mylesemi.github.io/pmj.log/assets/plog-mark.png" width="22" height="22" alt=""> plog</a></p></main><div id="gestureScroll" class="hidden"><button id="gestUp" aria-label="스크롤 위로">▲</button><button id="gestDown" aria-label="스크롤 아래로">▼</button></div><div id="motionCursor" class="hidden" aria-hidden="true"><canvas id="gestureHandShape" width="48" height="48"></canvas></div><div id="gestureChoice" class="hidden" role="dialog" aria-label="모션 선택"><div class="panel"><h3 id="gestureChoiceTitle">선택하세요</h3><div id="gestureChoiceOptions"></div><button class="secondary" id="gestureChoiceClose">닫기</button></div></div>
+<script src="./monster-quest.js?v=3.0.0"></script>
 <script type="module">
 const $=id=>document.getElementById(id), W=960,H=540, canvas=$('canvas'),ctx=canvas.getContext('2d'),video=$('video');
 const defaultProfiles=[{id:1,name:'플레이어 1',best:0}];let profiles;try{const saved=JSON.parse(localStorage.getItem('movi_profiles')||'null');profiles=Array.isArray(saved)&&saved.length&&saved.length<=6&&saved.every(p=>p&&Number.isFinite(p.id)&&typeof p.name==='string'&&Number.isFinite(p.best))?saved:defaultProfiles}catch{profiles=defaultProfiles}let active=profiles[0].id,partnerProfileId=null;try{const a=Number(localStorage.getItem('movi_active_profile'));if(profiles.some(p=>p.id===a))active=a;const b=Number(localStorage.getItem('movi_partner_profile'));if(profiles.some(p=>p.id===b&&p.id!==active))partnerProfileId=b}catch{}let tracks=[],touches=new Map(),balloons=[],balloonSeq=0;let hands=[],duoStars=[],duoScores=[0,0],duoHold=[0,0],lostSince=0,lastLossNotice=0,handTimerFrozen=false,detectFps=0,detectedFrames=0,fpsStart=0;let splitX=W/2,calibrating=false,calibSamples=[],lastInferenceMs=0;let poseLandmarker=null,posePeople=[],lastPoseDetect=0,lastPoseSuccess=0,lastVideoTime=-1,poseStatus="포즈 준비 전";let cameraEpoch=0, cameraStarting=false, inferenceErrors=0, handLandmarker=null,stream=null,mode='camera',state='idle',score=0,remaining=60,lastTime=0,lastDetect=0,hand=null,lastHandSeen=0,star=null,particle=[],pauseReason='',hoverStart=0,raf=0;
@@ -186,7 +187,7 @@ function rejoinSeat(id){
   familyCounts[id]=0;familySides[id]=null;familyLast[id]=0;
   bossWave[id]=0;bossSide[id]=null;bossLast[id]=0;bossBaseline[id]=null
  }
- if(monsters()&&battle)Object.assign(battle.actors[id],{last:-1,base:0,guard:false,up:0,origin:null,scale:0,ready:0,hits:0,blocks:0})
+ if(monsters()&&battle&&battle.actors[id])MQ.resetActorMotion(battle.actors[id])
 }
 function samplePeople(now){
  if(!autoPlayers()||homeVisible()||document.hidden)return;
@@ -243,10 +244,7 @@ function samplePeople(now){
    }
   }
   if(state==='playing'&&$('gameType').value==='meteor'){meteors=[];meteorNext=now+1000}
-  if(state==='playing'&&monsters()&&battle&&ordered.length){
-   const max=ordered.length*[12,15,25][battle.stage];
-   battle.hp=Math.max(1,Math.ceil(max*battle.hp/battle.max));battle.max=max;battle.sync=0
-  }
+  if(state==='playing'&&monsters()&&battle)for(const i of ordered)battle.actors[i].target=null;
  }
  const label=ordered.length?ordered.length+'명 참여 중':'인원 확인 중';
  setText('peopleReadout',label);
@@ -287,7 +285,7 @@ function partyMissing(now){
  })
 }
 function drawParty(now){
- if(!autoPlayers()||state!=='playing'||lesson)return;
+ if(!autoPlayers()||state!=='playing'||lesson||monsters())return;
  ctx.save();
  if(!ordered.length||handTimerFrozen){
   pill(480,345,350,54);labelAt(isMunch()?'😮 얼굴을 보여 주세요':'👋 카메라 앞에 서 주세요',480,345,25);ctx.restore();return
@@ -487,9 +485,9 @@ function syncGame(){const game=$('gameType').value;$('adventureMap').classList.t
  if($('playMode').selectedOptions[0]?.disabled)$('playMode').value='auto';
  $('peopleReadout').hidden=!autoPlayers();
  $('partnerDifficulty').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerProfileLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('calibrateBtn').classList.toggle('hidden',autoPlayers()||game==='meteor'||game==='munch'||game==='dance'||learning);renderProfiles();if(monsters()){
- $('timer').textContent='⏱ 100초';$('score').textContent='💗 5';$('gameTitle').textContent='👾 몬스터 퇴치 대작전';
- $('overlayTitle').textContent=autoPlayers()?'👾 1~4명 함께 왕국을 지켜요!':multi()?'🤝 둘이서 왕국을 지켜요!':'👑 왕국을 지켜요!';
- $('overlayDesc').textContent='🖐️ 앞으로 쭉! 마법 발사 · 🙌 두 손 위로 보호막 · ⬇️ 숙여서 피하기'+(autoPlayers()||multi()?' · 🌈 함께 손을 들면 합체!':' · 🌈 두 손 들고 무지개 마법!');
+ $('timer').textContent='1 / 5';$('score').textContent='🌈 0 / 5';$('gameTitle').textContent='🌈 무지개 왕국 구출 작전';
+ $('overlayTitle').textContent='🌈 무지개 왕국 구출 작전';
+ $('overlayDesc').textContent='슬라임 숲부터 무지개 성까지! 1~4명 함께 · 루미를 따라 안전하게 제자리에서 움직여요.';
  return
 }if(game==='adventure'){adventureIndex=Math.min(adventureUnlocked(),motionStages.length-1);renderAdventureMap();showAdventureIntro();return}if(game==='dance'){$('gameTitle').textContent='🕺 POSE PARTY';$('overlayTitle').textContent='동작을 따라해요!';$('overlayDesc').textContent='팔과 다리가 보이도록 한 걸음 물러나세요.';return}if(game==='munch'){$('gameTitle').textContent=isDuoMunch()?'🍓 FAMILY MUNCH · 1~4인':'🍓 FRUIT MUNCH';$('overlayTitle').textContent='맛있는 과일을 먹어요! 🍓';$('overlayDesc').textContent=isDuoMunch()?'카메라 안에서 최대 네 명이 함께 과일을 먹어요!':'과일이 가까이 오면 입을 벌려 먹어요!';return}if(game==='meteor'){$('gameTitle').textContent='☄️ METEOR DODGE';$('overlayTitle').textContent='운석을 피하라!';$('overlayDesc').textContent='좌우로 움직이고 몸을 숙여 피하세요.';return}if(game==='story'){$('gameTitle').textContent='🦊 MAGIC ADVENTURE';$('overlayTitle').textContent='잃어버린 별빛 ✨';$('overlayDesc').textContent='영어 미션으로 별빛을 되찾아요!';return}if(game==='find'||game==='move'){$('gameTitle').textContent=game==='find'?'🍎 FIND IT!':'🙌 MOVE IT!';$('overlayTitle').textContent=game==='find'?'영어를 듣고 찾아봐!':'영어를 듣고 움직여봐!';$('overlayDesc').textContent='영어를 듣고 움직여요.';return}const balloon=game==='balloon';$('gameTitle').textContent=balloon?'🎈 BALLOON POP':'⭐ STAR CATCH';$('overlayTitle').textContent=balloon?'풍선 팡팡! 🎈':'별을 잡아라! ⭐';$('overlayDesc').textContent=balloon?'손으로 풍선을 터뜨리세요!':'손으로 별을 잡으세요!'}
 function reset(){resetPartyTurn();resetMagic();resetAssist();if('speechSynthesis' in window)speechSynthesis.cancel();learnRoundToken++;learnStep=0;findChain=0;findCombo=0;findLastSuccess=0;findCatchFlash=0;findTouchCooldown=0;learnHold=0;learnPrevX=null;learnFeedback='';learnLastSpeech=0;handTimerFrozen=false;lastLossNotice=0;calibrating=false;calibSamples=[];balloons=[];balloonSeq=0;combo=[0,0,0,0];lastHit=[0,0,0,0];floaters=[];meteors=[];body=null;meteorNext=0;meteorShield=0;meteorLives=3;meteorBaseline=null;meteorPassed=0;meteorLast=0;roundProfile=active;roundMode=$('playMode').value;tracks=[];touches.clear();score=0;remaining=60;lastTime=0;particle=[];fxRings=[];hands=[];duoScores=[0,0];duoHold=[0,0];lostSince=0;spawn();duoStars=[makeZoneStar(0),makeZoneStar(1)];if($('gameType').value==='balloon')for(let i=0;i<(multi()?8:5);i++)balloons.push(makeBalloon(i));if(monsters()){resetBattle()}else if(isMunch()){resetMunch()}else if(isDance()){resetDance()}else if(isAdventure()){resetAdventure()}else if(isLearn()){prepareLearning();startLearnRound()}else{refreshScore($('gameType').value==='meteor'?'☄️':'⭐');$('timer').textContent='⏱ 60초'}}
@@ -629,7 +627,7 @@ function cameraPoint(p){
  if(!projection){const w=video.videoWidth||W,h=video.videoHeight||H;const rect=$('stage').getBoundingClientRect(),sw=rect.width||W,sh=rect.height||H,scale=Math.max(sw/w,sh/h);projection={sx:w*scale*W/sw,sy:h*scale*H/sh}}
  return {x:W/2+(.5-p.x)*projection.sx,y:H/2+(p.y-.5)*projection.sy};
 }
-async function begin(){if(cameraStarting)return;motionEnabled=true;dockVideo(false);updateMotionUI();if(!arena.classList.contains("expanded")||!arena.classList.contains('wide'))expand();cameraStarting=true;const epoch=++cameraEpoch;mode='camera';const requestEpoch=cameraEpoch;$('startBtn').disabled=true;try{if(!handLandmarker)await initCamera(epoch);else if(!stream){const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(epoch!==cameraEpoch){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;video.srcObject=stream;await video.play();$('camStatus').textContent='● 카메라 켜짐'}if(prepLoad)await prepLoad;if(requestEpoch!==cameraEpoch)return;if(isMunch()&&(!faceLandmarker||faceConfigured!==faceCountNeeded())&&faceFactory){$('overlayDesc').textContent='입 움직임 인식 모델을 준비하고 있어요…';await faceFactory()}if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker)throw Error('입 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');if(needsPose()&&!poseLandmarker&&poseFactory)await poseFactory();if(requestEpoch!==cameraEpoch)return;if(($('gameType').value==='meteor'||isDance())&&!poseLandmarker)throw Error('전신 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');reach=[null,null];reset();diagReset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';showOverlay('','',false);$('tracking').textContent='손을 카메라에 보여주세요';if(!autoPlayers()&&!isLearn()&&$('gameType').value!=='meteor'&&!isMunch()&&!isDance()){if(restoreReach()){reset();state='playing';$('pauseBtn').disabled=false;showOverlay('','',false)}else startReach();}}catch(e){console.error(e);motionEnabled=false;stopCamera();state='idle';showOverlay('카메라 실행 실패',cameraErrorHelp(e),true)}finally{cameraStarting=false;$('startBtn').disabled=false;updateMotionUI();}}
+async function begin(){if(cameraStarting)return;motionEnabled=true;dockVideo(false);updateMotionUI();if(!arena.classList.contains("expanded")||!arena.classList.contains('wide'))expand();cameraStarting=true;const epoch=++cameraEpoch;mode='camera';const requestEpoch=cameraEpoch;$('startBtn').disabled=true;try{if(!handLandmarker)await initCamera(epoch);else if(!stream){const acquired=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(epoch!==cameraEpoch){acquired.getTracks().forEach(t=>t.stop());return}stream=acquired;video.srcObject=stream;await video.play();$('camStatus').textContent='● 카메라 켜짐'}if(prepLoad)await prepLoad;if(requestEpoch!==cameraEpoch)return;if(isMunch()&&(!faceLandmarker||faceConfigured!==faceCountNeeded())&&faceFactory){$('overlayDesc').textContent='입 움직임 인식 모델을 준비하고 있어요…';await faceFactory()}if(requestEpoch!==cameraEpoch)return;if(isMunch()&&!faceLandmarker)throw Error('입 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');if(needsPose()&&!poseLandmarker&&poseFactory)await poseFactory();if(requestEpoch!==cameraEpoch)return;if(($('gameType').value==='meteor'||isDance())&&!poseLandmarker)throw Error('전신 인식 모델을 불러오지 못했어요. 네트워크 확인 후 다시 시작하세요.');reach=[null,null];reset();diagReset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';showOverlay('','',false);$('tracking').textContent='손을 카메라에 보여주세요';if(!autoPlayers()&&!isLearn()&&$('gameType').value!=='meteor'&&!isMunch()&&!isDance()&&!monsters()){if(restoreReach()){reset();state='playing';$('pauseBtn').disabled=false;showOverlay('','',false)}else startReach();}}catch(e){console.error(e);motionEnabled=false;stopCamera();state='idle';showOverlay('카메라 실행 실패',cameraErrorHelp(e),true)}finally{cameraStarting=false;$('startBtn').disabled=false;updateMotionUI();}}
 $('startBtn').onclick=()=>{cancelAutoStart();if(isAdventure()&&state==='ended'&&adventureIndex===motionStages.length-1){adventureIndex=0;renderAdventureMap()}if(isAdventure()&&['stageclear','stageretry'].includes(state)){if(state==='stageclear')adventureIndex=Math.min(adventureIndex+1,motionStages.length-1);if(mode==='camera'&&!stream){state='idle';begin();return}reset();state='playing';$('pauseBtn').disabled=false;$('pauseBtn').textContent='일시정지';$('startBtn').textContent='시작 ▶';renderAdventureMap();showOverlay('','',false);return}if(state==='paused'){if(mode==='camera'&&!stream){resumeExistingRound();return}state='playing';lostSince=0;lastTime=0;showOverlay('','',false);$('startBtn').textContent='시작 ▶';$('pauseBtn').textContent='일시정지';return}begin()};$('restartBtn').onclick=()=>{if(state==='calibration'){endReach();return}if(state==='idle'||state==='ended'||state==='stageclear'||state==='stageretry'){if(isAdventure()){state='idle';retainCamera();showAdventureIntro();return}showOverlay('다시 시작','다시 시작하세요.',true)}else{reset();diagReset();state='playing';showOverlay('','',false)}};$('pauseBtn').onclick=()=>{if(state==='playing'){state='paused';if('speechSynthesis' in window)speechSynthesis.cancel();pauseReason='manual';showOverlay('일시정지','',true);$('startBtn').textContent='계속하기';$('pauseBtn').textContent='계속하기'}else if(state==='paused'){$('startBtn').click()}};
 
 function trackHands(raw,now){const used=new Set();const next=[];for(const pt of raw){let best=-1,dist=115;for(let i=0;i<tracks.length;i++){if(used.has(i))continue;const t=tracks[i],d=Math.hypot(t.x-pt.x,t.y-pt.y);if(d<dist){best=i;dist=d}}if(best>=0){used.add(best);const t=tracks[best];next.push({id:t.id,owner:pt.owner!==undefined?pt.owner:t.owner,x:t.x*.3+pt.x*.7,y:t.y*.3+pt.y*.7,seen:now})}else next.push({id:++balloonSeq,owner:pt.owner!==undefined?pt.owner:(pt.x<splitX?0:1),x:pt.x,y:pt.y,seen:now})}tracks=next;return next}
@@ -1069,7 +1067,7 @@ function drawLipShape(g,m,opened=munchOpen){if(m.outer?.length<3||m.inner?.lengt
  pathPoints(g,m.outer,true);g.fillStyle='#ff8fb62e';g.fill();g.lineWidth=line+1;g.strokeStyle='#32162c99';g.stroke();g.lineWidth=line;g.strokeStyle='#ffd0e3';g.stroke();
  pathPoints(g,m.inner,true);g.fillStyle=opened?'#7cf3c829':'#fca3c427';g.fill();g.lineWidth=line;g.strokeStyle=color;g.stroke();g.restore()}
 function drawStar(x,y,r,gold){ctx.save();ctx.translate(x,y);ctx.shadowColor=gold?'#ffeaa0':'#86f6e4';ctx.shadowBlur=22;ctx.fillStyle=gold?'#ffcf43':'#74eddb';ctx.strokeStyle='#fff6d6';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.47:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
-function draw(now){ctx.clearRect(0,0,W,H);if(!stream){let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#1d3266aa');grad.addColorStop(1,'#0b1b3bbb');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H)}if(!stream)for(let i=0;i<38;i++){ctx.fillStyle='#a2c3f7'+(i%3===0?'44':'22');ctx.beginPath();ctx.arc((i*173+29)%W,(i*127+33)%H,1+i%2,0,Math.PI*2);ctx.fill()}if(autoPlayers()){if(state==='playing'&&['star','balloon'].includes($('gameType').value))drawArcade()}else if(state!=='idle'&&!isLearn()){if(multi()&&!isAdventure()&&!isMunch()&&!monsters()){ctx.strokeStyle='#ffffff77';ctx.lineWidth=3;ctx.setLineDash([12,9]);ctx.beginPath();ctx.moveTo(splitX,0);ctx.lineTo(splitX,H);ctx.stroke();ctx.setLineDash([]);if($('gameType').value==='star')duoStars.forEach((st,i)=>{if(st)drawStar(st.x,st.y,st.r,st.type==='gold')});ctx.font='bold 24px system-ui';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText((coop()?'🤝 왼쪽 ':'왼쪽 ')+duoScores[0]+'점',splitX/2,45);ctx.fillText('오른쪽 '+duoScores[1]+'점',(splitX+W)/2,45)}else if($('gameType').value==='star'&&star)drawStar(star.x,star.y,star.r,star.type==='gold')}if(!autoPlayers()&&$('gameType').value==='balloon'&&state!=='idle'){for(const b of balloons){ctx.save();ctx.fillStyle=`hsl(${b.hue} 86% 65%)`;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=16;ctx.beginPath();ctx.ellipse(b.x,b.y,b.r*.83,b.r,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffffff99';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(b.x,b.y+b.r);ctx.quadraticCurveTo(b.x+9,b.y+b.r+18,b.x,b.y+b.r+35);ctx.stroke();ctx.restore()}}if(isLearn()&&state!=='idle'&&learnTarget)drawLearn(now);if(isAdventure()&&state!=='idle')drawAdventure(now);if(monsters()&&state==='playing'&&!lesson)drawBattle();particle=particle.filter(p=>p.life>0);for(const p of particle){p.x+=p.vx;p.y+=p.vy;p.vy+=.17;p.life-=.03;ctx.globalAlpha=p.life;ctx.fillStyle=`hsl(${p.hue||46} 95% 70%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size||5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;fxRings=fxRings.filter(r=>r.life>0);for(const r of fxRings){r.life-=.055;ctx.save();ctx.globalAlpha=Math.max(0,r.life);ctx.lineWidth=5;ctx.strokeStyle='hsl('+r.hue+' 95% 75%)';ctx.beginPath();ctx.arc(r.x,r.y,18+(1-r.life)*78,0,Math.PI*2);ctx.stroke();ctx.restore()}floaters=floaters.filter(p=>p.life>0);for(const p of floaters){p.y-=1.3;p.life-=.018;ctx.globalAlpha=p.life;ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff6a4';ctx.strokeStyle='#172546';ctx.lineWidth=5;ctx.strokeText(p.text,p.x,p.y);ctx.fillText(p.text,p.x,p.y)}ctx.globalAlpha=1;if($('gameType').value==='meteor'&&state!=='idle')drawMeteor(now);if(isMunch()&&state!=='idle')(isDuoMunch()?drawDuoMunch(now):drawMunch(now));if(isDance()&&state!=='idle')drawDance(now);magicOverlay(now);drawFeedback(now);drawParty(now);if(stream)for(const h of handShapes){if(now-h.seen<=500)drawHandShape(ctx,h.points,autoPlayers()?(colors[h.owner]||'#fff'):h.owner===-1?'#fb7185':multi()&&h.owner===0?colors[0]:colors[1])}}
+function draw(now){ctx.clearRect(0,0,W,H);if(!stream){let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#1d3266aa');grad.addColorStop(1,'#0b1b3bbb');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H)}if(!stream)for(let i=0;i<38;i++){ctx.fillStyle='#a2c3f7'+(i%3===0?'44':'22');ctx.beginPath();ctx.arc((i*173+29)%W,(i*127+33)%H,1+i%2,0,Math.PI*2);ctx.fill()}if(autoPlayers()){if(state==='playing'&&['star','balloon'].includes($('gameType').value))drawArcade()}else if(state!=='idle'&&!isLearn()){if(multi()&&!isAdventure()&&!isMunch()&&!monsters()){ctx.strokeStyle='#ffffff77';ctx.lineWidth=3;ctx.setLineDash([12,9]);ctx.beginPath();ctx.moveTo(splitX,0);ctx.lineTo(splitX,H);ctx.stroke();ctx.setLineDash([]);if($('gameType').value==='star')duoStars.forEach((st,i)=>{if(st)drawStar(st.x,st.y,st.r,st.type==='gold')});ctx.font='bold 24px system-ui';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText((coop()?'🤝 왼쪽 ':'왼쪽 ')+duoScores[0]+'점',splitX/2,45);ctx.fillText('오른쪽 '+duoScores[1]+'점',(splitX+W)/2,45)}else if($('gameType').value==='star'&&star)drawStar(star.x,star.y,star.r,star.type==='gold')}if(!autoPlayers()&&$('gameType').value==='balloon'&&state!=='idle'){for(const b of balloons){ctx.save();ctx.fillStyle=`hsl(${b.hue} 86% 65%)`;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=16;ctx.beginPath();ctx.ellipse(b.x,b.y,b.r*.83,b.r,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffffff99';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(b.x,b.y+b.r);ctx.quadraticCurveTo(b.x+9,b.y+b.r+18,b.x,b.y+b.r+35);ctx.stroke();ctx.restore()}}if(isLearn()&&state!=='idle'&&learnTarget)drawLearn(now);if(isAdventure()&&state!=='idle')drawAdventure(now);if(monsters()&&state==='playing'&&!lesson)drawBattle(now);particle=particle.filter(p=>p.life>0);for(const p of particle){p.x+=p.vx;p.y+=p.vy;p.vy+=.17;p.life-=.03;ctx.globalAlpha=p.life;ctx.fillStyle=`hsl(${p.hue||46} 95% 70%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.size||5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;fxRings=fxRings.filter(r=>r.life>0);for(const r of fxRings){r.life-=.055;ctx.save();ctx.globalAlpha=Math.max(0,r.life);ctx.lineWidth=5;ctx.strokeStyle='hsl('+r.hue+' 95% 75%)';ctx.beginPath();ctx.arc(r.x,r.y,18+(1-r.life)*78,0,Math.PI*2);ctx.stroke();ctx.restore()}floaters=floaters.filter(p=>p.life>0);for(const p of floaters){p.y-=1.3;p.life-=.018;ctx.globalAlpha=p.life;ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff6a4';ctx.strokeStyle='#172546';ctx.lineWidth=5;ctx.strokeText(p.text,p.x,p.y);ctx.fillText(p.text,p.x,p.y)}ctx.globalAlpha=1;if($('gameType').value==='meteor'&&state!=='idle')drawMeteor(now);if(isMunch()&&state!=='idle')(isDuoMunch()?drawDuoMunch(now):drawMunch(now));if(isDance()&&state!=='idle')drawDance(now);magicOverlay(now);drawFeedback(now);drawParty(now);if(stream)for(const h of handShapes){if(now-h.seen<=500)drawHandShape(ctx,h.points,autoPlayers()?(colors[h.owner]||'#fff'):h.owner===-1?'#fb7185':multi()&&h.owner===0?colors[0]:colors[1])}}
 function finish(){if(coop()&&!isMunch()&&score>=teamGoal())bridgeUntil=performance.now()+3000;playSfx('clear');if('speechSynthesis' in window)speechSynthesis.cancel();learnRoundToken++;state='ended';$('pauseBtn').disabled=true;const p=profiles.find(p=>p.id===roundProfile);if((roundMode==='solo'||isDuoMunch()||roundMode==='auto'&&peak===1)&&p&&score>bestFor(p)){p.records={...p.records,[isDuoMunch()?'duoMunch':$('gameType').value]:score};p.best=Math.max(p.best,score);persist();renderProfiles()}showOverlay(isDance()&&danceIndex>=danceMissions.length?'모션 파티 성공! 🎉':coop()&&!isMunch()&&score>=teamGoal()?'협동 미션 성공! 🎉':'게임 종료! 🎉',autoPlayers()&&['star','balloon'].includes($('gameType').value)?(roundMode==='versus'?'🏆 ':'함께 '+score+'점 · ')+party.filter(s=>s.active).sort((a,b)=>b.turn.total-a.turn.total).map(s=>(s.id+1)+'P '+s.turn.total+'점').join(' / '):isMunch()?(isDuoMunch()?'함께 ':'')+score+'점 · 과일 '+munchCount+'개':isDance()?'동작 '+danceIndex+'/'+danceMissions.length+'개 완료 · '+score+'점':coop()?`함께 ${score}점 / 목표 ${teamGoal()}점 · 왼쪽 ${duoScores[0]}점 / 오른쪽 ${duoScores[1]}점`: $('gameType').value==='meteor'?`운석 ${meteorPassed}개 통과 · ${score}점 · 다시 도전해요!`:isStory()?`🌟 마법의 숲에 별빛이 돌아왔어요! 여우 친구가 고마워해요. ${score}점 · 다시 모험하기`:isLearn()?`영어 미션 완료! ${score}점 · 다시 도전해 보세요.`:multi()?`왼쪽 ${duoScores[0]}점 · 오른쪽 ${duoScores[1]}점 · ${duoScores[0]===duoScores[1]?'무승부':duoScores[0]>duoScores[1]?'왼쪽 승리':'오른쪽 승리'}!`:`${p?.name||'플레이어'} · ${score}점! 다시 도전해 보세요.`,true);$('startBtn').textContent='다시 하기';retainCamera()}
 let wakeSentinel=null,wakePending=false,wakeChecked=0,healthFrame=-1,healthAt=0,healthCheck=0,recoveryAttempts=0,recovering=false,healthySince=0;
 async function syncWakeLock(){if(!navigator.wakeLock)return;const want=!!(motionEnabled&&stream&&!document.hidden);if(!want){if(wakeSentinel){const lock=wakeSentinel;wakeSentinel=null;try{await lock.release()}catch{}}return}if(wakeSentinel&&!wakeSentinel.released||wakePending)return;wakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!motionEnabled||!stream||document.hidden){await lock.release();return}wakeSentinel=lock;lock.addEventListener?.('release',()=>{if(wakeSentinel===lock)wakeSentinel=null})}catch{}finally{wakePending=false}}
@@ -1108,7 +1106,7 @@ function resetMagic(){
  missingSince=0;missingCue='';bridgeUntil=0;tipTime=0;tip='';lesson=isLearn()?0:3;
 }
 function instructions(){
- if(monsters())return ['손을 앞으로 쭉! 위험할 땐 두 손 위로!', 'push'];
+ if(monsters())return ['루미를 따라 몸을 움직여요!', 'wave'];
  if(isMunch())return ['과일이 오면 입을 아앙 벌려요!', 'eat'];
  if(isDance())return ['그림처럼 몸을 움직여요!', 'up'];
  if($('gameType').value==='meteor')return ['몸을 옆으로 움직여 피해요!', 'wave'];
@@ -1142,13 +1140,10 @@ function requiredMissing(i,now){
   if(!familyGate&&familyCounts[i]>=familyGoal(i))return '';
   if(familyGate&&['up','duck'].includes(bossMode())&&poseLandmarker)return !bossPose(i)?.body.visible||now-lastPoseSuccess>700?'🧍 몸':''
  }
- if(monsters()&&facePose(i,now)?.body.visible){
-  const p=facePose(i,now),a=battle.actors[i];
-  if(poseMatch(p,'up')||(a.base&&p.body.headY>a.base+Math.max(20,p.body.width*.26)))return ''
- }
+ if(monsters()&&facePose(i,now)?.body.visible)return '';
  return palmList(i).length?'':'🖐️ 손'
 }
-function drawFeedback(now){if(autoPlayers()){if(state==='playing'&&!lesson&&tipTime>0)labelAt(tip,480,419,26,colors[0],745);return}
+function drawFeedback(now){if(monsters())return;if(autoPlayers()){if(state==='playing'&&!lesson&&tipTime>0)labelAt(tip,480,419,26,colors[0],745);return}
  if(state==='playing'&&!lesson&&familyQuest()&&!familyGate){
   for(const i of [0,1]){
    const start=teamX(i)-(familyGoal(i)-1)*11;
@@ -1219,87 +1214,112 @@ function aid(i,now){
 }
 function helpSize(i,now){return gifts[i].boost>now?1.45:1}
 
-// Monster rescue. Simulation time stops during pauses and tracking loss.
+// Rainbow rescue: five story worlds, cooperative cues, no knockout or life penalty.
+const MQ=window.MoviMonsterQuest;
 let battle;
+const battleStages=MQ.STAGES;
 function resetBattle(){
- battle={t:0,stage:0,hp:0,hearts:5,won:false,actors:seats.map(()=>({last:-1,base:0,guard:false,up:0,origin:null,scale:0,ready:0,hits:0,blocks:0})),shots:[],flash:0,link:0,sync:0,locked:false};
- remaining=100;$('timer').textContent='⏱ 100초';spawnBeast();$('score').textContent='💗 5  ·  1 / 3'
-}
-function spawnBeast(){
- const b=battle;b.max=b.hp=Math.max(1,players().length)*[12,15,25][b.stage];b.next=b.t+4.5;b.warn=false;b.hurt=0;
- if(b.stage===2)tipKo(multi()?'대왕 등장! 같이 손을 높이 들어요!':'대왕 등장! 두 손을 높이 들어요!')
+  battle=MQ.createQuest();remaining=135;lesson=0;
+  setText('score','🌈 0 / 5');setText('timer','1 / 5');
 }
 function monsterFinish(win,now){
- const b=battle;b.won=win;state='ended';$('pauseBtn').disabled=true;
- if(win){floaters=[];particle.length=Math.min(particle.length,24);playSfx('clear');bridgeUntil=now+3500;speakKo('우리가 무지개 왕국을 구했어요!')}
- else speakKo('잘했어요! 한 번 더 해볼까요?');
- const stats=b.actors.map((a,i)=>!players().includes(i)&&!a.hits&&!a.blocks?'':(i+1)+'P '+'✨ '+a.hits+'  🛡️ '+a.blocks).filter(Boolean).join('　');
- showOverlay(win?'🌈 왕국을 지켰어요!':'💪 다시 힘을 모아요!',stats+'　·　'+score+'점',true);
- $('startBtn').textContent='다시 도전 ▶';retainCamera()
+  const b=battle;b.won=win;state='ended';$('pauseBtn').disabled=true;
+  floaters=[];particle.length=Math.min(particle.length,24);playSfx('clear');bridgeUntil=now+3500;
+  speakKo('모두 힘을 모아 무지개 왕국을 구했어요!');
+  showOverlay('🌈 무지개 왕국을 구했어요!','🏆 5개 조각 모두 모았어요! · 함께 '+score+'점',true);
+  $('startBtn').textContent='다시 모험 ▶';retainCamera()
 }
 function beastXY(){
- const b=battle;return {x:480+Math.sin(b.t*1.6)*(b.stage===2?58:175),y:253+Math.sin(b.t*2.8)*(b.stage===2?8:19)}
+ const b=battle;const size=b.stage===4?50:74;
+ return {x:480+Math.sin(b.t*.9)*size,y:260+Math.sin(b.t*2.4)*9}
+}
+function questTarget(i,b,pose,hs){
+  const q=rangeFor(i),a=b.actors[i],base=pose?.body||null;
+  if(a.target)return a.target;
+  const half=q.maxX-q.minX,cx=base?.x??hs[0]?.x??(q.minX+q.maxX)/2;
+  const delta=Math.min(Math.max(18,(base?.width||75)*.33),Math.max(20,half*.23));
+  const y=pose?.joints?.[11]?.y??hs[0]?.y??275;
+  a.target={x:clamp(cx+(b.at%2===0?delta:-delta),q.minX,q.maxX),y:clamp(y+((b.at%2)?15:-35),145,407),r:Math.min(39,Math.max(24,half*.22))};
+  return a.target
+}
+function battleCueSpeech(c,b){
+  const stage=battleStages[b.stage];
+  if(c.phase==='intro')return stage.intro;
+  if(c.phase==='clear')return b.stage===4?'무지개가 돌아왔어요!':'조각을 찾았어요! 손을 흔들며 다음 모험으로 가요!';
+  const lead=c.phase==='boss'&&b.plan.slice(0,b.at).filter(s=>s.phase==='boss').length===0?stage.beast+' 등장! ':'';
+  return lead+MQ.CUES[c.kind].voice;
+}
+function questBeat(b,dt){
+  // Original little synth/percussion groove on MOVI's existing Web Audio bus.
+  if(!$('soundEffects').checked||!fxAudio||fxAudio.state!=='running'||document.hidden)return;
+  b.beatClock=(b.beatClock||0)+dt;const tempo=[104,100,116,112,108][b.stage],period=60/tempo/2;
+  if(b.beatClock<period)return;b.beatClock%=period;
+  const step=(b.beatStep||0)%8;b.beatStep=step+1;
+  try{
+    const audio=fxAudio,t=audio.currentTime;
+    function tone(freq,end,len,amp,type='triangle'){
+      const o=audio.createOscillator(),g=audio.createGain();
+      o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+len);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+len+.01)
+    }
+    if(step%4===0)tone(118,45,.12,.07,'sine');
+    else if(step%4===2)tone(510,105,.075,.035,'triangle');
+    else tone(1840,700,.035,.008,'triangle');
+    if(step%2===0){
+      const roots=[110,130.81,98,116.54,146.83],notes=[1,1.4983,1.1225,1.3348,1.4983,1.2599,1.1225,1.0];
+      const root=roots[b.stage],freq=root*notes[(step+(b.stage*2))%8];
+      tone(freq,freq,.19,.019,'triangle');
+      if(step===0)tone(root*2,root*2,.26,.012,'sine')
+    }
+  }catch{}
 }
 function updateBattle(now,dt){
- const b=battle;b.t+=dt;
- if(remaining<=0)return monsterFinish(false,now);
- const danger=b.next-b.t<2.2;
- if(danger&&!b.warn){b.warn=true;tipKo('두 손을 올리거나 몸을 낮춰요!',1.9);playSfx('tick')}
- const target=beastXY();
- for(const i of players()){
-  const a=b.actors[i],hs=palmList(i),p=facePose(i,now),q=rangeFor(i);
-  const head=p?.body.headY;
-  if(head!=null&&!danger)a.base=a.base?a.base*.95+head*.05:head;
-  const duck=head!=null&&a.base&&head>a.base+Math.max(20,p.body.width*.26);
-  const raised=hs.filter(h=>h.y<(head!=null?head+28:q.minY+.27*(q.maxY-q.minY))).length;
-  const up=raised>=2||!!(p&&poseMatch(p,'up'));
-  a.guard=!!duck||up;a.up=multi()?raised>=1||up:up;
-  if(danger&&a.guard)a.ready=b.next+.1;
-  const h=hs[0];if(!h){a.origin=null;a.scale=0;continue}
-  const shape=handShapes.find(v=>v.seen>now-400&&Math.hypot(h.x-v.points[9].x,h.y-v.points[9].y)<65);
-  const scale=shape?Math.hypot(shape.points[0].x-shape.points[9].x,shape.points[0].y-shape.points[9].y):0;
-  if(!a.origin){a.origin={x:h.x,y:h.y};a.scale=scale}
-  const factor=difficultyFor(i)==='easy'?.8:difficultyFor(i)==='hard'?1.22:1;
-  const push=(a.scale>0&&scale>a.scale*1.17)||Math.hypot(h.x-a.origin.x,h.y-a.origin.y)>55*factor;
-  if(scale)a.scale=a.scale?Math.min(scale,a.scale*1.003):scale;
-  if(!a.up&&!duck&&(b.t-a.last>(push?.54:1.45)*factor)){
-   a.last=b.t;a.origin={x:h.x,y:h.y};a.scale=scale;
-   b.shots.push({i,x:h.x,y:h.y,start:b.t});playSfx('tick')
+  const b=battle;if(!b||b.ended)return;
+  const c=MQ.cue(b),ids=players().filter(i=>autoPlayers()?now-(seat(i)?.last||0)<850:!!(facePose(i,now)||palmList(i).length));
+  const matched=[];
+  if(c.kind)for(const i of ids){
+    if(b.credited.has(i))continue;
+    const p=facePose(i,now),hs=palmList(i),a=b.actors[i];
+    const target=c.kind==='tap'?questTarget(i,b,p,hs):null;
+    const stamp=Math.max(p?lastPoseSuccess:-1,hs.some(h=>typeof h.id!=='string'||!h.id.startsWith('w'))?lastDetect:-1);
+    if(MQ.observe(a,c.kind,{pose:p,hands:hs,stamp,now,target,elapsed:b.elapsed,easy:difficultyFor(i)!=='hard'}))matched.push(i)
   }
- }
- if(players().length&&players().every(i=>b.actors[i].up)){
-  b.sync+=dt;
-  if(!b.locked&&b.sync>.42&&b.t>=b.link){
-   b.locked=true;b.link=b.t+3.2;b.flash=b.t+.85;b.hp-=3*players().length;
-   for(const i of players()){score+=hitEffect(target.x+(i?35:-35),target.y,20,i,180);b.actors[i].hits++}
-   tipKo('무지개 마법!',1)
+  const events=MQ.stepQuest(b,dt,ids,matched);
+  questBeat(b,dt);
+  for(const e of events){
+    if(e.type==='cue'){speakKo(battleCueSpeech(e.cue,b));playSfx('tick')}
+    else if(e.type==='hit'){
+      const p=facePose(e.i,now),h=palmList(e.i)[0],a=b.actors[e.i];
+      const dest=c.phase==='boss'?beastXY():a.target||h||p?.body||{x:teamX(e.i),y:320};
+      const origin=h||p?.body||{x:teamX(e.i),y:410};
+      score+=hitEffect(dest.x,dest.y,c.phase==='boss'?15:8,e.i,48+e.i*70);
+      b.shots.push({i:e.i,x:origin.x,y:origin.y,dx:dest.x,dy:dest.y,start:b.t});b.hurt=b.t+.17
+    }else if(e.type==='team'){playSfx('clear');b.flash=b.t+1.4}
+    else if(e.type==='assist'){speakKo('괜찮아요. 손을 흔드는 것도 좋아요!')}
+    else if(e.type==='guided'){playSfx('tick')}
+    else if(e.type==='bossBeat'){playSfx('pop')}
+    else if(e.type==='gem'){
+      for(const i of ids){score+=hitEffect(teamX(i),255,15,i,60+i*70)}
+      playSfx('clear');
+    }else if(e.type==='victory'){monsterFinish(true,now)}
   }
- }else{b.locked=false;b.sync=0}
- b.shots=b.shots.filter(s=>{
-  if(b.t-s.start<.29)return true;
-  b.hp--;b.hurt=b.t+.16;b.actors[s.i].hits++;score+=hitEffect(target.x,target.y,10,s.i,s.i?170:44);return false
- });
- if(b.hp<=0){
-  b.shots=[];if(b.stage===2)return monsterFinish(true,now);
-  b.stage++;playSfx('clear');spawnBeast()
- }else if(b.t>=b.next){
-  const safe=players().map(i=>b.actors[i]).filter(a=>a.ready>=b.t);
-  if(safe.length){safe.forEach(a=>a.blocks++);tipKo('막았어요!',1);playSfx('clear')}
-  else{b.hearts--;b.shake=b.t+.24;playSfx('pop');if(!b.hearts)return monsterFinish(false,now)}
-  b.warn=false;b.next=b.t+(b.stage===2?4.6:5.4)
- }
- $('score').textContent='💗 '+b.hearts+'  ·  '+(b.stage+1)+' / 3'
+  b.shots=b.shots.filter(s=>b.t-s.start<.55);
+  remaining=Math.max(0,135-b.stageTime);
+  if(!b.ended){const current=MQ.cue(b);setText('score','🌈 '+b.gems.length+' / 5');setText('timer',(b.stage+1)+' / 5 · '+({intro:'출발',travel:'모험',obstacle:'위험!',boss:'보스전',clear:'성공!'})[current.phase])}
 }
+
 // Each creature is drawn in its own local coordinate system. Static paths are shared.
 const beastPaths=new Map();
 function paintBeast(b,x,y,c=ctx,icon=false){
+ if(b.stage===3||b.stage===4){paintRobotOrCloud(b,x,y,c,icon);return}
  const n=b.stage,t=b.t,king=n===2,water=n===1;
  const charge=b.warn?clamp(1-(b.next-t)/2.2,0,1):0;
  const hurt=Math.max(0,(b.hurt-t)/.16),beat=Math.sin(t*4.2),hop=Math.cos(t*3.1);
  const tone=[
   ['#fcffad','#a6ef52','#3dc17b','#126276','#163b4d','#fff8be','#ff9860'],
   ['#ecffff','#65f6ff','#3688f2','#4542b9','#292458','#f5ffff','#ff85bc'],
-  ['#ffb1e4','#bb75ff','#7844cf','#44206f','#291438','#ffecce','#ff6384']
+  ['#fff2a4','#ffb35f','#ef6a44','#7a3457','#451f46','#fff1c3','#ff6384']
  ][n];
  const [rim,light,mid,low,ink,milk,pink]=tone;
  function grad(g,cols){cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));return g}
@@ -1427,41 +1447,152 @@ function paintBeast(b,x,y,c=ctx,icon=false){
  }
  c.restore()
 }
-paintBeast({stage:2,t:0,hurt:0,warn:false},160,113,$('beastIcon').getContext('2d'),true);
+paintBeast({stage:4,t:0,hurt:0,warn:false},160,113,$('beastIcon').getContext('2d'),true);
 let beastSprite=null,beastSpriteKey='';
 function drawBeastCached(b,x,y){const key=[b.stage,Math.floor(b.t*16),!!b.warn,b.hurt>b.t,canvas.clientWidth,canvas.clientHeight].join(':');if(!beastSprite){beastSprite=document.createElement('canvas');beastSprite.width=beastSprite.height=500}if(key!==beastSpriteKey){const g=beastSprite.getContext('2d');g.clearRect(0,0,500,500);paintBeast(b,250,250,g);beastSpriteKey=key}ctx.drawImage(beastSprite,x-250,y-250)}
-function drawBattle(){
- const b=battle;if(!b)return;
- const {x,y}=beastXY(),warn=b.next-b.t<2.2;
- ctx.save();if(b.t<b.shake)ctx.translate(Math.sin(b.t*86)*6,0);
- pill(480,89,420,31);pill(480,89,408,17,'#49335c');
- const hp=408*clamp(b.hp/b.max,0,1);if(hp>0)pill(276+hp/2,89,hp,17,warn?'#ff8266':'#77efd1');
- drawBeastCached(b,x,y);
- if(warn)labelAt('⚠️ '+Math.ceil(b.next-b.t),x,y+110,30,colors[0])
- for(const i of players()){
-  const a=b.actors[i],cx=teamX(i);
-  if(a.guard||a.ready>b.t||b.t<b.flash){
-   ctx.beginPath();ctx.arc(cx,325,162,0,Math.PI*2);ctx.fillStyle=colors[i]+'24';ctx.fill();ctx.strokeStyle=colors[i];ctx.lineWidth=5;ctx.stroke()
+// Environment and guide are vector overlays so the live camera remains visible.
+function rescueScene(b,c){
+ const s=battleStages[b.stage],t=b.t;
+ const shade=ctx.createLinearGradient(0,0,0,H);
+ shade.addColorStop(0,s.dark+'ba');shade.addColorStop(.23,s.dark+'12');shade.addColorStop(.72,s.dark+'0b');shade.addColorStop(1,s.dark+'db');
+ ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ for(const side of [-1,1]){
+  ctx.save();ctx.translate(side<0?0:W,0);ctx.scale(side<0?1:-1,1);
+  if(b.stage===0){
+   for(let k=0;k<6;k++){const y=67+k*91,sw=34+15*Math.sin(t*.9+k);ctx.fillStyle=k%2?'#359778ad':'#77c96fa6';ctx.beginPath();ctx.ellipse(12,y,sw,55,-.45,0,Math.PI*2);ctx.fill()}
+  }else if(b.stage===1){
+   for(let k=0;k<5;k++){const y=80+k*106;ctx.fillStyle=k%2?'#75d8ffad':'#b8f3ffba';ctx.beginPath();ctx.moveTo(0,y-45);ctx.lineTo(44,y);ctx.lineTo(0,y+55);ctx.closePath();ctx.fill()}
+  }else if(b.stage===2){
+   for(let k=0;k<5;k++){const y=70+k*115;ctx.fillStyle=k%2?'#b65d59b0':'#fd9e5c8a';ctx.beginPath();ctx.moveTo(0,y-49);ctx.lineTo(27+12*Math.sin(t+k),y-9);ctx.lineTo(16,y+24);ctx.lineTo(0,y+56);ctx.closePath();ctx.fill()}
+  }else if(b.stage===3){
+   for(let k=0;k<6;k++){const y=52+k*87;ctx.strokeStyle='#8bc8ffa0';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(20,y);ctx.lineTo(20,y+38);ctx.lineTo(38,y+38);ctx.stroke();ctx.fillStyle='#a9ffda';ctx.beginPath();ctx.arc(38,y+38,4,0,7);ctx.fill()}
+  }else{
+   for(let k=0;k<5;k++){const y=57+k*112;ctx.fillStyle=['#ff91c69d','#ffe4989d','#8bf2e6a0','#aab5ff9d','#d9a0ff9d'][k];ctx.beginPath();ctx.arc(5,y,32+Math.sin(t+k)*4,0,7);ctx.fill()}
   }
-  if(b.t<b.flash){for(let j=0;j<6;j++){ctx.beginPath();ctx.moveTo(cx+j*6,440);ctx.lineTo(x,y);ctx.strokeStyle='hsl('+j*55+' 96% 71%)';ctx.lineWidth=7;ctx.stroke()}}
-  const width=Math.min(284,W/Math.max(1,players().length)-12);pill(cx,475,width,52);labelAt(a.guard||a.ready>b.t?'🛡️ 보호막':warn?'🙌 두 손 위로  /  ⬇ 숙이기':a.up?'✨ 준비 완료':'🖐️ 앞으로 쭉!',cx,475,24,colors[i],width-14)
+  ctx.restore()
+ }
+ // Moving scenery creates a journey without requiring children to run across a room.
+ if(c.phase==='travel'){
+  ctx.save();ctx.strokeStyle=s.tone+'9c';ctx.lineWidth=4;ctx.lineCap='round';
+  for(let k=0;k<9;k++){const h=((k*37+t*42)%270)/270,y=321+h*h*205,span=40+h*345;ctx.beginPath();ctx.moveTo(480-span,y);ctx.lineTo(480-span*.63,y);ctx.moveTo(480+span*.63,y);ctx.lineTo(480+span,y);ctx.stroke()}ctx.restore()
+ }
+ if(c.phase==='obstacle'){
+  const f=clamp(b.elapsed/c.min,0,1),d=c.kind;
+  ctx.save();ctx.globalAlpha=.78;
+  if(d==='duck'){
+   const y=132+Math.sin(f*Math.PI)*95;ctx.strokeStyle=s.accent;ctx.lineWidth=11;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(15,y);ctx.lineTo(W-15,y);ctx.stroke();
+   for(let i=0;i<5;i++)labelAt(b.stage===0?'🍃':b.stage===1?'❄️':b.stage===2?'🔥':'⚙️',90+i*195,y,33,s.accent)
+  }else if(d==='leanLeft'||d==='leanRight'){
+   const dir=d==='leanLeft'?-1:1;for(let k=0;k<3;k++){const x=dir<0?W-60-f*360:60+f*360,y=232+k*78;labelAt(b.stage===1?'❄️':b.stage===2?'🔥':'🌀',x,y,48,s.accent)}
+   labelAt(dir<0?'⬅':'➡',dir<0?105:855,305,80,s.accent)
+  }else if(d==='spring'){
+   const y=H-48-Math.sin(f*Math.PI)*9;ctx.fillStyle=b.stage===2?'#ff784c88':s.tone+'6b';ctx.beginPath();ctx.moveTo(0,y);
+   for(let i=0;i<=W;i+=24)ctx.lineTo(i,y+Math.sin(i*.04-b.t*4)*9);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill()
+  }else if(d==='freeze'){
+   for(let k=0;k<9;k++)labelAt(b.stage===3?'⚙️':'❄️',(k*113+43)%W,168+((k*57)%247),24,s.accent)
+  }else if(d==='shield'){
+   for(let k=0;k<5;k++)labelAt('🔥',70+k*205,192+Math.sin(f*Math.PI)*62,42,s.accent)
+  }
+  ctx.restore()
+ }
+}
+function drawLumi(cx,cy,scale,kind,t,accent){
+ ctx.save();ctx.translate(cx,cy);
+ let lean=kind==='leanLeft'?-14:kind==='leanRight'?14:0;
+ const bob=kind==='freeze'?0:kind==='duck'?12*Math.abs(Math.sin(t*2.4)):kind==='spring'?-15*Math.abs(Math.sin(t*3)):3*Math.sin(t*3);
+ ctx.translate(lean*Math.sin(t*2),bob);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
+ function limb(x,y,u,v){ctx.strokeStyle='#29375e';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.strokeStyle='#f9dd8c';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#fff4c8';ctx.beginPath();ctx.arc(u,v,6.5,0,7);ctx.fill()}
+ let arm=Math.sin(t*3),up=kind==='up'||kind==='spring',wide=kind==='wide',guard=kind==='shield',rot=kind==='rotate';
+ const left={x:guard?-10:wide?-50:rot?-34+Math.cos(t*4)*15:-32-arm*9,y:guard?9:up?-42:wide?-3:rot?Math.sin(t*4)*19:8+arm*14};
+ const right={x:guard?10:wide?50:rot?34+Math.cos(t*4+Math.PI)*15:32+arm*9,y:guard?9:up?-42:wide?-3:rot?Math.sin(t*4+Math.PI)*19:8-arm*14};
+ limb(-12,24,-21,44+(kind==='march'?Math.sin(t*5)*8:0));limb(12,24,21,44-(kind==='march'?Math.sin(t*5)*8:0));
+ limb(-21,4,left.x,left.y);limb(21,4,right.x,right.y);
+ // A little original compass-star character, with warm face and tiny cape.
+ ctx.fillStyle='#c68bff';ctx.beginPath();ctx.moveTo(-16,8);ctx.lineTo(-35,35);ctx.quadraticCurveTo(0,25,35,35);ctx.lineTo(16,8);ctx.fill();
+ ctx.beginPath();for(let k=0;k<10;k++){const ang=k*Math.PI/5-Math.PI/2,r=k%2?23:39;ctx[k?'lineTo':'moveTo'](Math.cos(ang)*r,Math.sin(ang)*r)}ctx.closePath();
+ ctx.fillStyle='#ffda75';ctx.strokeStyle='#5e427a';ctx.lineWidth=4;ctx.fill();ctx.stroke();ctx.strokeStyle='#fff6ca';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#283055';for(const d of [-1,1]){ctx.beginPath();ctx.ellipse(d*12,-3,4.4,6.2,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(d*12-1,-5,1.6,0,7);ctx.fill();ctx.fillStyle='#283055'}
+ ctx.strokeStyle='#774c57';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(0,6,8,0.13,Math.PI-.13);ctx.stroke();
+ ctx.fillStyle='#ffa8a0';for(const d of [-1,1]){ctx.beginPath();ctx.ellipse(d*17,8,5.6,3,0,0,7);ctx.fill()}
+ ctx.fillStyle=accent;ctx.beginPath();ctx.arc(0,-28,5,0,7);ctx.fill();ctx.restore()
+}
+function paintRobotOrCloud(b,x,y,c=ctx,icon=false){
+ const cloud=b.stage===4,t=b.t,flash=Math.max(0,(b.hurt-t)/.17);
+ c.save();c.translate(x,y);c.scale(icon?.92:1,icon?.92:1);c.lineCap='round';c.lineJoin='round';
+ const bounce=Math.sin(t*2.2)*5;c.translate(0,bounce);c.rotate(Math.sin(t*1.9)*.035);
+ const outline=cloud?'#392b59':'#253b68',fill=cloud?'#b4a1eb':'#8bb3ea',light=cloud?'#f4ddff':'#c5f7ff';
+ function ball(u,v,r,col,stroke=outline){c.beginPath();c.arc(u,v,r,0,7);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=4;c.stroke()}}
+ function box(u,v,w,h,r,col){c.beginPath();c.roundRect(u,v,w,h,r);c.fillStyle=col;c.fill();c.strokeStyle=outline;c.lineWidth=5;c.stroke()}
+ if(cloud){
+  const colors2=['#8673c2','#a78bdd','#e8b4fa','#c19fe3','#9186c0'];
+  for(let k=0;k<5;k++)ball((k-2)*38,18-Math.cos(k)*20,42,colors2[k]);
+  ball(-30,-37,48,fill);ball(20,-43,55,light);ball(66,-18,37,'#c5afea');
+  box(-79,-15,158,78,35,flash?'#fff6ff':'#cab0f0');
+  for(const d of [-1,1]){ball(d*39,8,18,'#fff',outline);ball(d*39-3,10,10,'#3b315c',null);ball(d*39-7,5,3.5,'#fff',null)}
+  c.strokeStyle=outline;c.lineWidth=4;c.beginPath();c.arc(0,28,16,0.13,Math.PI-.13);c.stroke();
+  c.fillStyle='#ffe975';c.beginPath();c.moveTo(0,58);c.lineTo(21,58);c.lineTo(5,80);c.lineTo(18,80);c.lineTo(-18,114);c.lineTo(-3,86);c.lineTo(-17,86);c.closePath();c.fill();
+  for(let i=0;i<4;i++)ball(-82+i*52,83+Math.sin(t*3+i)*8,5,'#e5c3ff',null)
+ }else{
+  for(const d of [-1,1]){
+   c.save();c.translate(d*77,15);c.rotate(d*.14*Math.sin(t*3));box(-19,-21,38,67,15,'#8ca6dc');ball(0,50,19,'#84f6d4');c.restore();
+   box(d*34-19,66,38,26,8,'#7088be')
+  }
+  box(-66,-4,132,80,17,fill);box(-53,-67,106,78,13,light);box(-44,-58,88,47,11,'#223961');
+  for(const d of [-1,1]){ball(d*23,-34,10,flash?'#fff':'#8efed3',null);ball(d*23,-37,3,'#fff',null)}
+  c.strokeStyle=outline;c.lineWidth=5;c.beginPath();c.moveTo(0,-67);c.lineTo(0,-88);c.stroke();ball(0,-91,9,'#ffcb67');
+  box(-25,19,50,27,8,'#ffb96e');ball(0,32,7,'#fff6c5',null);
+  for(let k=0;k<4;k++)ball(-45+k*30,54,4,'#d9fdff',null)
+ }
+ c.restore()
+}
+function drawBattle(now){
+ const b=battle;if(!b)return;const s=battleStages[b.stage],c=MQ.cue(b),cue=c.kind?MQ.CUES[c.kind]:null;
+ ctx.save();rescueScene(b,c);
+ // Top ribbon stays narrow; all instructions are shown by icon + one phrase.
+ pill(480,72,624,55,'#12203be6');
+ labelAt(s.emoji+' '+s.name+' · '+(b.stage+1)+'/5',480,62,22,s.accent,570);
+ const phaseName={intro:'모험 준비',travel:'탐험',obstacle:'장애물 피하기',boss:s.beast,clear:'조각 획득!'};
+ labelAt(phaseName[c.phase],480,88,16,'#f5ecff',560);
+ for(let k=0;k<5;k++){const got=k<b.gems.length;ctx.beginPath();ctx.arc(330+k*75,110,6,0,7);ctx.fillStyle=got?battleStages[k].accent:'#ffffff55';ctx.fill()}
+ if(c.phase==='intro'){
+  drawLumi(480,220,1.8,'wave',b.t,s.accent);pill(480,335,690,65);labelAt(s.intro,480,335,27,s.accent,650);
+ }else if(c.phase==='clear'){
+  const ar=['#ff779b','#ffbd60','#ffe97e','#86f3a8','#8fdfff','#c6a2ff'];
+  ctx.lineCap='round';ar.forEach((col,k)=>{ctx.strokeStyle=col;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(160,348+k*9);ctx.quadraticCurveTo(480,0+k*9,800,348+k*9);ctx.stroke()});
+  labelAt(s.gem,480,210,110,s.accent);drawLumi(140,280,1.05,'up',b.t,s.accent);
+  pill(480,401,620,64);labelAt(b.stage===4?'다 같이 해냈어요!':'빛을 되찾았어요! 다음 세계로',480,401,28,s.accent,580)
+ }else{
+  const teaching=b.elapsed<1.6;
+  drawLumi(teaching&&c.phase!=='boss'?480:101,teaching&&c.phase!=='boss'?225:128,teaching&&c.phase!=='boss'?1.7:.82,c.kind,b.t,s.accent);
+  if(c.phase==='boss'){
+   const p=beastXY();drawBeastCached(b,p.x,p.y);const width=300,ratio=clamp(b.hp/b.max,0,1);pill(480,132,width+12,20,'#192a49d9');if(ratio>0)pill(480-width/2+width*ratio/2,132,width*ratio,12,s.tone)
+  }
+  if(c.kind==='tap'&&!teaching)for(const i of players()){
+   const a=b.actors[i];if(b.credited.has(i)||!a.target)continue;const p=a.target;
+   ctx.strokeStyle=colors[i];ctx.lineWidth=5;ctx.fillStyle=colors[i]+'33';ctx.beginPath();ctx.arc(p.x,p.y,p.r+4*Math.sin(b.t*5),0,7);ctx.fill();ctx.stroke();
+   labelAt(c.phase==='boss'?'✨':b.stage===0?'🫧':b.stage===3?'⚡':'💎',p.x,p.y,36,s.accent)
+  }
+  if(!teaching&&c.phase!=='boss'&&c.kind!=='tap'&&c.phase==='travel')labelAt(cue.icon,480,225,72,s.accent);
+  if(teaching){pill(480,329,560,44,'#19274ee3');labelAt('루미를 따라 해봐!',480,329,24,'#fff4bc')}
+  pill(480,451,Math.min(830,W-72),62,'#0c1835e9');labelAt(cue.icon+' '+cue.line,480,446,29,'#fff3d3',780);
+  if(b.assistAnnounced&&!b.credited.size)labelAt('손을 흔들어도 좋아요!',480,474,16,s.accent,720);
+  else {const r=clamp(b.elapsed/c.min,0,1);if(r>0)pill(480-195+r*195,480,390*r,5,s.tone)}
+  const ids=players();
+  for(const i of ids){
+   const x=teamX(i),hit=b.credited.has(i);ctx.fillStyle=hit?colors[i]:'#142848bb';ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,515,14,0,7);ctx.fill();ctx.stroke();if(hit)labelAt('✓',x,515,20,'white')
+  }
+  if(b.flash>b.t&&b.teamLinked){
+   labelAt('🌈 가족 합체!',480,382,32,'#fff6a0');ctx.lineWidth=4;ctx.beginPath();ctx.arc(480,260,140,0,7);ctx.strokeStyle='#ffdb7fa8';ctx.stroke()
+  }
  }
  for(const shot of b.shots){
-  const k=(b.t-shot.start)/.29;
-  const X=shot.x+(x-shot.x)*k,Y=shot.y+(y-shot.y)*k-80*Math.sin(k*Math.PI);
-  ctx.beginPath();ctx.moveTo(X-(x-shot.x)*.18,Y-(y-shot.y)*.18);ctx.lineTo(X,Y);ctx.lineWidth=10;ctx.lineCap='round';ctx.strokeStyle=colors[shot.i];ctx.stroke();labelAt('⭐',X,Y,36)
+  const k=clamp((b.t-shot.start)/.5,0,1),x=shot.x+(shot.dx-shot.x)*k,y=shot.y+(shot.dy-shot.y)*k-35*Math.sin(k*Math.PI);
+  ctx.strokeStyle=colors[shot.i];ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(shot.x+(shot.dx-shot.x)*Math.max(k-.15,0),shot.y+(shot.dy-shot.y)*Math.max(k-.15,0));ctx.lineTo(x,y);ctx.stroke();labelAt('✦',x,y,28,colors[shot.i]);
  }
- if(warn){
-  const k=clamp(1-(b.next-b.t)/2.2,0,1);
-  for(const i of players()){
-   const u=x+(teamX(i)-x)*k,v=y+(372-y)*k-90*Math.sin(Math.PI*k);
-   ctx.beginPath();ctx.arc(u,v,13+10*k,0,7);ctx.fillStyle='#ff8268';ctx.fill();ctx.strokeStyle='#ffe297';ctx.lineWidth=4;ctx.stroke();
-   labelAt('!',u,v,23)
-  }
- }
- if(!warn&&tipTime<=0)labelAt(b.t<b.link?'🌈 '+Math.ceil(b.link-b.t):multi()?'🌈 함께 손을 높이 들어요!':'🌈 두 손을 높이 들어요!',480,403,23);
+ if(handTimerFrozen){pill(480,370,340,48,'#152341e4');labelAt('👋 카메라 앞에서 다시 이어가요',480,370,22,'#fff6cb',325)}
  ctx.restore()
 }
+
 
 // Choose the most overdue required model; never run two synchronous ML jobs in one animation frame.
 function scheduleInference(now){
@@ -1485,7 +1616,7 @@ function loop(now){
   if(mode==='camera'&&(autoPlayers()?partyMissing(now):familyQuest()||monsters()||isMunch()||isDance()||$('gameType').value==='meteor'?players().some(i=>requiredMissing(i,now)):!hands.length)){if(!lostSince)lostSince=now;if(now-lostSince>2200){if(now-lastLossNotice>5000){diag.loss++;diagEvent('손 미감지 · 게임 유지, 자동 재탐색');lastLossNotice=now}$('tracking').textContent='🟡 손을 찾는 중… 계속 움직여 주세요';}}else {lostSince=0;lastLossNotice=0;}
   if(state==='playing'){
    updateAdaptive(now);const freezeTimer=mode==='camera'&&$('autoTimePause').checked&&lostSince>0&&now-lostSince>=1200;if(freezeTimer!==handTimerFrozen){handTimerFrozen=freezeTimer;diagEvent(freezeTimer?'손 미인식 · 제한시간 자동 정지':'손 인식 복귀 · 제한시간 재개')}const dt=lastTime?Math.min((now-lastTime)/1000,.25):0;if(!freezeTimer)remaining=Math.max(0,remaining-dt);lastTime=now;
-   setText('timer',(freezeTimer?'⏸ ':'⏱ ')+Math.ceil(remaining)+'초');
+   if(!monsters())setText('timer',(freezeTimer?'⏸ ':'⏱ ')+Math.ceil(remaining)+'초');
    tipTime-=dt;if(monsters()){if(!freezeTimer)updateBattle(now,dt)}else if(isMunch()){if(remaining<=0)finish();else if(!freezeTimer)(isDuoMunch()?updateDuoMunch(now,dt):updateMunch(now,dt))}else if(isDance()){if(remaining<=0)finish();else if(!freezeTimer)updateDance(now)}else if(isAdventure()){updateAdventure(now,dt,freezeTimer)}else if(isLearn()){updateLearn(now,freezeTimer)}else if(autoPlayers()){if(!freezeTimer){if($('gameType').value==='meteor')groupMeteor(now,dt);else groupArcade(now,dt)}}else if(remaining<=0||(coop()&&score>=teamGoal()))finish();else if($('gameType').value==='meteor'){if(!freezeTimer)updateMeteor(now,dt)}
    else if($('gameType').value==='balloon'){for(let i=0;i<balloons.length;i++){const b=balloons[i];if(!freezeTimer)b.y-=b.vy*dt/assistFactor(b.zone<0?0:b.zone);if(b.y<b.minY-25){balloons[i]=makeBalloon(i);continue}const hit=!freezeTimer&&hands.some(h=>(b.zone<0||(h.owner===b.zone&&(posePeople.length===2|| (b.zone===0?h.x<splitX-15:h.x>=splitX+15))))&&Math.hypot(h.x-b.x,h.y-b.y)<b.r+15);if(hit){if(!b.hold)b.hold=now;if(now-b.hold>(difficultyFor(b.zone<0?0:b.zone)==='easy'?100:230)){const points=hitEffect(b.x,b.y,10,b.zone<0?0:b.zone,b.hue);if(b.zone>=0)duoScores[b.zone]+=points;else score+=points;if(multi())score=duoScores[0]+duoScores[1];refreshScore('🎈');balloons[i]=makeBalloon(i)}}else b.hold=0}}else if(multi()){
     for(let i=0;i<2;i++){
