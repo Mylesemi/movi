@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta name="movi-version" content="3.1.0"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v3.1.0 · Rainbow Rescue</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a38"><meta name="movi-version" content="3.2.0"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><title>MOVI v3.2.0 · MOVI GO!</title><style>
 :root{font-family:system-ui,'Noto Sans KR',sans-serif;color:#f5f7ff;background:#0c1530}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 80% 0%,#263d73,#0c1530 60%)}button,input,select{font:inherit}button{border:0;border-radius:15px;padding:12px 18px;background:#4fe0cb;color:#062b37;font-weight:800;cursor:pointer}button:disabled{opacity:.45}button.secondary{background:#26385c;color:white}button.warn{background:#f6b657}header{max-width:1100px;margin:auto;padding:20px 20px 6px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:1000;font-size:30px;letter-spacing:-1px;color:#6cefe0}.brand small{font-size:11px;letter-spacing:1px;color:#a8b7d9;display:block}main{max-width:1100px;margin:auto;padding:12px 20px 28px}.panel{background:#172646;border:1px solid #354b77;border-radius:22px;padding:20px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}.hero h1{font-size:clamp(25px,4vw,43px);margin:8px 0}.muted{color:#b5c5e1;line-height:1.55}.tag{display:inline-block;color:#77f0df;background:#183c4c;padding:6px 10px;border-radius:30px;font-size:12px;font-weight:700}.hero-art{text-align:center;font-size:clamp(75px,14vw,155px);filter:drop-shadow(0 8px 30px #f9cf5360)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.game-card{background:#1a2a4b;border:1px solid #405580;border-radius:20px;padding:20px;min-height:150px}.game-card .emoji{font-size:42px}.game-card h3{margin:8px 0 4px}.game-card p{font-size:13px;color:#b5c5e1;margin:0}.game-card.disabled{opacity:.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hidden{display:none!important}input,select{border:1px solid #4b638e;border-radius:12px;padding:10px;background:#0c1933;color:white;max-width:100%}.profiles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile{background:#293b62;color:#fff}.profile.active{outline:2px solid #56e6d2;background:#24576a}.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.stage{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#08172e;border:1px solid #4d648d}.stage video{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:1}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-size:clamp(12px,2vw,20px);font-weight:900;text-shadow:0 2px 8px #000}.overlay{position:absolute;inset:0;background:#07142bcc;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:12px}.overlay h2{font-size:clamp(22px,4vw,38px);margin:0}.overlay p{max-width:420px;margin:0;color:#d3e2f7}.side{display:flex;flex-direction:column;gap:12px}.side .panel{padding:16px}.side h3{margin:0 0 10px}.status{color:#fbd38a;font-size:13px}.leader{padding-left:22px;color:#dbe8fc}.leader li{padding:4px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px}.footer{font-size:12px;color:#a3b6d6;margin-top:20px;line-height:1.6}#calib{font-size:13px;color:#9df6e4}@media(max-width:740px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.panel{padding:14px}}@media(max-width:440px){.cards,.side{grid-template-columns:1fr}.game-card{min-height:115px}}
 #diagPanel{margin-top:14px}#diagPanel .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.metric{background:#0e1b38;padding:12px;border-radius:12px}.metric strong{display:block;font-size:22px;color:#69ebd9}.metric span{font-size:12px;color:#b5c5e1}#diagPanel details{margin-top:12px}#diagPanel summary{cursor:pointer}#diagPanel .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#diagLog{font-size:12px;max-height:130px;overflow:auto;color:#b5c5e1;white-space:pre-wrap}@media(max-width:650px){#diagPanel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #arena{min-width:0}
@@ -136,12 +136,17 @@ html:not(.home-camera) #collectionBtn{display:none}#collectionBtn{font-size:17px
 #peopleReadout{font-size:12px;font-weight:800;color:#8af6df;white-space:nowrap}
 #peopleReadout:empty{display:none}
 .setup-row{flex-wrap:wrap}
+#home #playCards .go-card,html.home-camera #home #playCards .go-card{background:radial-gradient(ellipse at 50% 20%,#ca513d,#712449 72%,#471b42);border:1.5px solid #ffcf78;box-shadow:inset 0 2px #fff3,0 4px 14px #29152255}
+#home .go-card h3{color:#fff4a8;letter-spacing:.08em;font-weight:1000}
+@media(orientation:landscape) and (min-width:1160px){html.home-camera #home #playCards{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(orientation:portrait) and (max-width:600px){#home #playCards .go-card{grid-column:span 3;display:grid;grid-template-columns:auto auto;column-gap:14px;justify-content:center;align-content:center;min-height:78px}#home #playCards .go-card canvas{grid-row:span 2;height:60px}#home #playCards .go-card h3{font-size:18px;margin:0}#home #playCards .go-card p{margin:0;font-size:13px}}
 </style></head><body><header><div class="brand">MOVI <small>MOVE · PLAY · TOGETHER</small></div><div class="row"><button id="collectionBtn" class="secondary" aria-label="수집 도감" title="수집 도감">🏆</button><button id="homeWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="immersiveHome" class="secondary" aria-label="전체 화면" title="전체 화면">⛶</button><span id="camStatus" class="tag" aria-live="polite">● 카메라 준비 중</span><button id="motionToggle" class="secondary" aria-label="카메라 켜기">📷 카메라 켜기</button></div></header><div id="wideStatus" role="status" hidden></div><main>
-<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card"><canvas id="beastIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MONSTER</h3><p>무지개 왕국 구출 · 5개 세계</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>혼자 과일 연습</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>함께 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>FAMILY MUNCH</h3><p>1~4인 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
-<section id="play" class="hidden"><div class="game-head"><button id="backBtn" class="secondary" aria-label="홈">←</button><strong id="gameTitle">⭐ STAR CATCH</strong><label class="playerPick">👤 <select id="playerPick" aria-label="플레이어 선택"></select></label></div><div class="setup-row"><span id="peopleReadout" role="status">인원 확인 중</span><label id="playModeLabel">방식 <select id="playMode"><option value="auto">자동 · 1~4인</option><option value="versus">자동 대결 · 최대 4인</option><option value="solo">1인 플레이</option><option value="duo">2인 대결</option><option value="coop">2인 가족 협동</option></select></label><label id="difficultyLabel">난이도 <select id="difficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="partnerProfileLabel" class="hidden">오른쪽 플레이어 <select id="partnerPick" aria-label="오른쪽 플레이어"></select></label><label id="partnerLabel" class="hidden" for="partnerDifficulty">오른쪽 <select class="hidden" id="partnerDifficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="learnAgeLabel">영어 <select id="learnAge"><option value="3">입문 · 3세</option><option value="5">확장 · 5세</option></select></label></div><details id="adventureMap" class="panel hidden"><summary>🌈 스테이지 <span id="adventureMapProgress" class="tag"></span></summary><div id="questCollection" aria-label="획득한 보상"></div><div id="adventureStages" class="stage-grid"></div></details><div id="arena"><div id="viewBar"><button class="secondary" id="quickHome" aria-label="홈">⌂ 홈</button><button class="secondary" id="quickPause" aria-label="일시정지">일시정지</button><button class="secondary hidden" id="quickRepeat">🔊</button><button id="quickWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button class="secondary" id="quickFull" aria-label="전체 화면" title="전체 화면">⛶</button><button class="secondary" id="motionOff" title="카메라 끄고 홈" aria-label="카메라 끄기">⏻</button></div><div id="rotateHint">↻ 기기를 가로로 돌려요</div><div class="stage" id="stage"><video id="video" playsinline autoplay muted></video><canvas id="canvas" width="960" height="540"></canvas><div class="hud"><span id="score">⭐ 0점</span><span id="timer">⏱ 60초</span></div><div class="overlay" id="overlay"><h2 id="overlayTitle">별을 잡아라! ⭐</h2><p id="overlayDesc">손으로 별을 잡아요.</p><button id="startBtn">시작 ▶</button><button id="skipReach" class="secondary hidden">건너뛰기</button><button id="cancelAuto" class="secondary hidden">⚙ 설정</button></div></div></div><div class="hidden" aria-hidden="true"><select id="gameType"><option value="star">⭐ STAR CATCH</option><option value="monster">👾 몬스터 퇴치 대작전</option><option value="balloon">🎈 BALLOON POP</option><option value="meteor">☄️ METEOR DODGE</option><option value="adventure">🌈 RAINBOW QUEST · 스토리</option><option value="munch">🍓 FRUIT MUNCH</option><option value="dance">🕺 POSE PARTY</option><option value="find">🍎 FIND IT! · 영어</option><option value="move">🙌 MOVE IT! · 영어</option><option value="story">🦊 MAGIC ADVENTURE · 스토리</option></select><button id="pauseBtn" disabled>일시정지</button><button id="repeatEnglish">영어 다시 듣기</button><span id="calib"></span><span id="perf"></span><span id="latency"></span><div id="tracking" hidden></div></div><details id="parentSettings" class="panel"><summary>⚙️ 설정 · 기록</summary><div class="setup-extra"><div><h3>플레이어</h3><div class="profiles" id="profiles"></div><div class="row"><input id="newName" maxlength="12" placeholder="이름 입력"><button id="addProfile" class="secondary">추가</button></div></div><div><h3>🏆 최고 기록</h3><ol id="leaderboard" class="leader"></ol></div></div><div class="row"><button id="fullBtn" class="secondary">⛶ 전체 화면</button><button id="wideBtn" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="calibrateBtn" class="secondary">활동 범위 보정</button><button id="restartBtn" class="secondary">다시 시작</button><label for="autoStart">자동 시작</label><input id="autoStart" type="checkbox" checked><label for="adaptiveAssist">자동 난이도</label><input id="adaptiveAssist" type="checkbox" checked><label for="voiceKo">한국어 안내</label><input id="voiceKo" type="checkbox" checked><label for="soundEffects">효과음</label><input id="soundEffects" type="checkbox" checked><label for="bgmEnabled">배경음악</label><input id="bgmEnabled" type="checkbox" checked><label for="bgmVolume">음악 음량</label><input id="bgmVolume" type="range" min="0" max="100" value="70" aria-label="배경음악 음량"><label for="autoTimePause">인식 없으면 시간 정지</label><input id="autoTimePause" type="checkbox" checked></div><details class="diagnostics"><summary>카메라 진단</summary><section id="diagPanel"><div class="row between"><div><h3 style="margin:0">📊 MOVI Motion Lab · 실기기 진단</h3><p class="muted small" style="margin:5px 0">카메라 모드에서만 실제 인식 성능을 측정합니다.</p></div><span id="diagState" class="tag">대기</span></div><div class="metrics"><div class="metric"><strong id="diagRender">—</strong><span>화면 렌더 FPS</span></div><div class="metric"><strong id="diagInfer">—</strong><span>손 인식 FPS</span></div><div class="metric"><strong id="diagMs">—</strong><span>추론 시간 p50 / p95 (ms)</span></div><div class="metric"><strong id="diagCoverage">—</strong><span>손 인식 유지율 (관측 프레임)</span></div><div class="metric"><strong id="diagPose">—</strong><span>2인 포즈 감지율</span></div><div class="metric"><strong id="diagUnknown">—</strong><span>소유자 불명 손 비율</span></div><div class="metric"><strong id="diagLoss">0</strong><span>인식 끊김 횟수</span></div><div class="metric"><strong id="diagMistake">0</strong><span>수동 표시 오판정 횟수</span></div></div><p class="muted small">추론 시간은 AI 처리 시간이며 화면에 반응하기까지의 전체 지연시간이 아닙니다. 오판정률은 자동으로 알 수 없어 실제 사용자가 직접 표시해야 합니다.</p><div class="actions"><button id="diagMistakeBtn" class="warn">⚠️ 방금 오판정 표시</button><button id="diagExportBtn" class="secondary">CSV 결과 내보내기</button><button id="diagResetBtn" class="secondary">측정 초기화</button></div><details><summary>측정 조건 및 최근 이벤트</summary><p id="diagInfo" class="muted small"></p><div id="diagLog"></div></details></section></details><p class="muted small">카메라 영상은 기기 안에서 처리돼요.</p></details></section>
+<section id="home"><div id="collectionModal" class="hidden"><div class="panel"><div class="row between"><strong>🌈 모험 수집 도감</strong><button id="collectionClose" class="secondary">닫기</button></div><div id="collectionEntries"></div></div></div><div id="motionPreview" class="panel hidden"><div id="menuVideoDock"></div><div><strong>✋ 손을 1초 멈추면 선택</strong></div></div><div class="hero-mini"><div><h1>몸으로 노는 모비</h1><p>MOVE · PLAY · TOGETHER</p><button id="goBtn" hidden>시작</button><button id="storyStartBtn" hidden>모험 시작</button></div><span aria-hidden="true">🙌</span></div><div class="row" style="margin-top:18px"><button id="playTab">🎮 PLAY</button><button id="learnTab" class="secondary">📚 LEARN</button></div><div id="playCards" class="cards"><div class="game-card beast-card go-card"><canvas id="goIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MOVI GO!</h3><p>용암 드래곤의 섬</p></div><div class="game-card beast-card"><canvas id="beastIcon" width="320" height="220" aria-hidden="true"></canvas><h3>MONSTER</h3><p>무지개 왕국 구출 · 5개 세계</p></div><div class="game-card"><div class="emoji">⭐</div><h3>STAR CATCH</h3><p>별 잡기</p></div><div class="game-card"><div class="emoji">🎈</div><h3>BALLOON POP</h3><p>풍선 터뜨리기</p></div><div class="game-card"><div class="emoji">☄️</div><h3>METEOR DODGE</h3><p>운석 피하기</p></div><div class="game-card adventure-card"><div class="emoji">🦊🌈</div><h3>RAINBOW QUEST</h3><p>12단계 모험</p></div><div class="game-card"><div class="emoji">🍓😋</div><h3>FRUIT MUNCH</h3><p>혼자 과일 연습</p></div><div class="game-card family-card"><div class="emoji">🤝🌈</div><h3>FAMILY QUEST</h3><p>함께 왕국 구하기</p></div><div class="game-card family-card"><div class="emoji">🍓🍌</div><h3>FAMILY MUNCH</h3><p>1~4인 과일 먹기</p></div><div class="game-card"><div class="emoji">🕺🌟</div><h3>POSE PARTY</h3><p>전신 동작 따라하기</p></div></div><div id="learnCards" class="cards hidden"><div class="game-card" data-learn="find"><div class="emoji">🍎</div><h3>FIND IT!</h3><p>영어 그림 찾기</p></div><div class="game-card" data-learn="story"><div class="emoji">🦊</div><h3>MAGIC ADVENTURE</h3><p>12단계 영어 모험</p></div><div class="game-card" data-learn="move"><div class="emoji">🙌</div><h3>MOVE IT!</h3><p>영어 동작 미션</p></div></div></section>
+<section id="play" class="hidden"><div class="game-head"><button id="backBtn" class="secondary" aria-label="홈">←</button><strong id="gameTitle">⭐ STAR CATCH</strong><label class="playerPick">👤 <select id="playerPick" aria-label="플레이어 선택"></select></label></div><div class="setup-row"><span id="peopleReadout" role="status">인원 확인 중</span><label id="playModeLabel">방식 <select id="playMode"><option value="auto">자동 · 1~4인</option><option value="versus">자동 대결 · 최대 4인</option><option value="solo">1인 플레이</option><option value="duo">2인 대결</option><option value="coop">2인 가족 협동</option></select></label><label id="difficultyLabel">난이도 <select id="difficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="partnerProfileLabel" class="hidden">오른쪽 플레이어 <select id="partnerPick" aria-label="오른쪽 플레이어"></select></label><label id="partnerLabel" class="hidden" for="partnerDifficulty">오른쪽 <select class="hidden" id="partnerDifficulty"><option value="easy">어린이</option><option value="normal">보통</option><option value="hard">도전</option></select></label><label id="learnAgeLabel">영어 <select id="learnAge"><option value="3">입문 · 3세</option><option value="5">확장 · 5세</option></select></label></div><details id="adventureMap" class="panel hidden"><summary>🌈 스테이지 <span id="adventureMapProgress" class="tag"></span></summary><div id="questCollection" aria-label="획득한 보상"></div><div id="adventureStages" class="stage-grid"></div></details><div id="arena"><div id="viewBar"><button class="secondary" id="quickHome" aria-label="홈">⌂ 홈</button><button class="secondary" id="quickPause" aria-label="일시정지">일시정지</button><button class="secondary hidden" id="quickRepeat">🔊</button><button id="quickWide" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button class="secondary" id="quickFull" aria-label="전체 화면" title="전체 화면">⛶</button><button class="secondary" id="motionOff" title="카메라 끄고 홈" aria-label="카메라 끄기">⏻</button></div><div id="rotateHint">↻ 기기를 가로로 돌려요</div><div class="stage" id="stage"><video id="video" playsinline autoplay muted></video><canvas id="canvas" width="960" height="540"></canvas><div class="hud"><span id="score">⭐ 0점</span><span id="timer">⏱ 60초</span></div><div class="overlay" id="overlay"><h2 id="overlayTitle">별을 잡아라! ⭐</h2><p id="overlayDesc">손으로 별을 잡아요.</p><button id="startBtn">시작 ▶</button><button id="skipReach" class="secondary hidden">건너뛰기</button><button id="cancelAuto" class="secondary hidden">⚙ 설정</button></div></div></div><div class="hidden" aria-hidden="true"><select id="gameType"><option value="star">⭐ STAR CATCH</option><option value="go">🌋 MOVI GO! 용암 드래곤의 섬</option><option value="monster">👾 몬스터 퇴치 대작전</option><option value="balloon">🎈 BALLOON POP</option><option value="meteor">☄️ METEOR DODGE</option><option value="adventure">🌈 RAINBOW QUEST · 스토리</option><option value="munch">🍓 FRUIT MUNCH</option><option value="dance">🕺 POSE PARTY</option><option value="find">🍎 FIND IT! · 영어</option><option value="move">🙌 MOVE IT! · 영어</option><option value="story">🦊 MAGIC ADVENTURE · 스토리</option></select><button id="pauseBtn" disabled>일시정지</button><button id="repeatEnglish">영어 다시 듣기</button><span id="calib"></span><span id="perf"></span><span id="latency"></span><div id="tracking" hidden></div></div><details id="parentSettings" class="panel"><summary>⚙️ 설정 · 기록</summary><div class="setup-extra"><div><h3>플레이어</h3><div class="profiles" id="profiles"></div><div class="row"><input id="newName" maxlength="12" placeholder="이름 입력"><button id="addProfile" class="secondary">추가</button></div></div><div><h3>🏆 최고 기록</h3><ol id="leaderboard" class="leader"></ol></div></div><div class="row"><button id="fullBtn" class="secondary">⛶ 전체 화면</button><button id="wideBtn" class="wideSwitch secondary" aria-pressed="false">↻ 가로 모드</button><button id="calibrateBtn" class="secondary">활동 범위 보정</button><button id="restartBtn" class="secondary">다시 시작</button><label for="autoStart">자동 시작</label><input id="autoStart" type="checkbox" checked><label for="adaptiveAssist">자동 난이도</label><input id="adaptiveAssist" type="checkbox" checked><label for="voiceKo">한국어 안내</label><input id="voiceKo" type="checkbox" checked><label for="soundEffects">효과음</label><input id="soundEffects" type="checkbox" checked><label for="bgmEnabled">배경음악</label><input id="bgmEnabled" type="checkbox" checked><label for="bgmVolume">음악 음량</label><input id="bgmVolume" type="range" min="0" max="100" value="70" aria-label="배경음악 음량"><label for="autoTimePause">인식 없으면 시간 정지</label><input id="autoTimePause" type="checkbox" checked></div><details class="diagnostics"><summary>카메라 진단</summary><section id="diagPanel"><div class="row between"><div><h3 style="margin:0">📊 MOVI Motion Lab · 실기기 진단</h3><p class="muted small" style="margin:5px 0">카메라 모드에서만 실제 인식 성능을 측정합니다.</p></div><span id="diagState" class="tag">대기</span></div><div class="metrics"><div class="metric"><strong id="diagRender">—</strong><span>화면 렌더 FPS</span></div><div class="metric"><strong id="diagInfer">—</strong><span>손 인식 FPS</span></div><div class="metric"><strong id="diagMs">—</strong><span>추론 시간 p50 / p95 (ms)</span></div><div class="metric"><strong id="diagCoverage">—</strong><span>손 인식 유지율 (관측 프레임)</span></div><div class="metric"><strong id="diagPose">—</strong><span>2인 포즈 감지율</span></div><div class="metric"><strong id="diagUnknown">—</strong><span>소유자 불명 손 비율</span></div><div class="metric"><strong id="diagLoss">0</strong><span>인식 끊김 횟수</span></div><div class="metric"><strong id="diagMistake">0</strong><span>수동 표시 오판정 횟수</span></div></div><p class="muted small">추론 시간은 AI 처리 시간이며 화면에 반응하기까지의 전체 지연시간이 아닙니다. 오판정률은 자동으로 알 수 없어 실제 사용자가 직접 표시해야 합니다.</p><div class="actions"><button id="diagMistakeBtn" class="warn">⚠️ 방금 오판정 표시</button><button id="diagExportBtn" class="secondary">CSV 결과 내보내기</button><button id="diagResetBtn" class="secondary">측정 초기화</button></div><details><summary>측정 조건 및 최근 이벤트</summary><p id="diagInfo" class="muted small"></p><div id="diagLog"></div></details></section></details><p class="muted small">카메라 영상은 기기 안에서 처리돼요.</p></details></section>
 <p class="footer"><a href="https://mylesemi.github.io/pmj.log/" aria-label="plog 홈으로" style="display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem .25rem .3rem;min-height:32px;border:1px solid #d5e5c3;border-radius:999px;background:#fffdf5;color:#173a12;font:700 13px/1 system-ui, sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0"><img src="https://mylesemi.github.io/pmj.log/assets/plog-mark.png" width="22" height="22" alt=""> plog</a></p></main><div id="gestureScroll" class="hidden"><button id="gestUp" aria-label="스크롤 위로">▲</button><button id="gestDown" aria-label="스크롤 아래로">▼</button></div><div id="motionCursor" class="hidden" aria-hidden="true"><canvas id="gestureHandShape" width="48" height="48"></canvas></div><div id="gestureChoice" class="hidden" role="dialog" aria-label="모션 선택"><div class="panel"><h3 id="gestureChoiceTitle">선택하세요</h3><div id="gestureChoiceOptions"></div><button class="secondary" id="gestureChoiceClose">닫기</button></div></div>
-<script src="./monster-quest.js?v=3.0.0"></script>
-<script src="./stage-music.js?v=3.1.0"></script>
+<script src="./monster-quest.js?v=3.2.0"></script>
+<script src="./movi-go.js?v=3.2.0"></script>
+<script src="./stage-music.js?v=3.2.0"></script>
 <script type="module">
 const $=id=>document.getElementById(id), W=960,H=540, canvas=$('canvas'),ctx=canvas.getContext('2d'),video=$('video');
 const defaultProfiles=[{id:1,name:'플레이어 1',best:0}];let profiles;try{const saved=JSON.parse(localStorage.getItem('movi_profiles')||'null');profiles=Array.isArray(saved)&&saved.length&&saved.length<=6&&saved.every(p=>p&&Number.isFinite(p.id)&&typeof p.name==='string'&&Number.isFinite(p.best))?saved:defaultProfiles}catch{profiles=defaultProfiles}let active=profiles[0].id,partnerProfileId=null;try{const a=Number(localStorage.getItem('movi_active_profile'));if(profiles.some(p=>p.id===a))active=a;const b=Number(localStorage.getItem('movi_partner_profile'));if(profiles.some(p=>p.id===b&&p.id!==active))partnerProfileId=b}catch{}let tracks=[],touches=new Map(),balloons=[],balloonSeq=0;let hands=[],duoStars=[],duoScores=[0,0],duoHold=[0,0],lostSince=0,lastLossNotice=0,handTimerFrozen=false,detectFps=0,detectedFrames=0,fpsStart=0;let splitX=W/2,calibrating=false,calibSamples=[],lastInferenceMs=0;let poseLandmarker=null,posePeople=[],lastPoseDetect=0,lastPoseSuccess=0,lastVideoTime=-1,poseStatus="포즈 준비 전";let cameraEpoch=0, cameraStarting=false, inferenceErrors=0, handLandmarker=null,stream=null,mode='camera',state='idle',score=0,remaining=60,lastTime=0,lastDetect=0,hand=null,lastHandSeen=0,star=null,particle=[],pauseReason='',hoverStart=0,raf=0;
@@ -156,7 +161,7 @@ const persist=()=>{try{localStorage.setItem('movi_profiles',JSON.stringify(profi
 function bestFor(p){const key=$('gameType').value==='adventure'&&($('playMode').value==='coop'||($('playMode').value==='auto'&&familyCard))?'familyQuest':$('gameType').value==='munch'&&$('playMode').value!=='solo'?'duoMunch':$('gameType').value;return Number(p.records?.[key]||0)}
 function renderProfiles(){ $('partnerPick').replaceChildren();const auto=document.createElement('option');auto.value='0';auto.textContent='게스트';$('partnerPick').append(auto);for(const p of profiles.filter(x=>x.id!==active)){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;$('partnerPick').append(o)}if(partnerProfileId===active)partnerProfileId=null;$('partnerPick').value=String(partnerProfileId||0);$('playerPick').replaceChildren();for(const p of profiles){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;$('playerPick').append(o)}$('playerPick').value=String(active);$('profiles').innerHTML='';profiles.forEach(p=>{const b=document.createElement('button');b.className='profile'+(p.id===active?' active':'');b.textContent=p.name;b.onclick=()=>{if(['playing','calibration','paused','stageclear','stageretry'].includes(state))return;active=p.id;loadPlayerPreferences();renderProfiles();if(isAdventure()){adventureIndex=Math.min(adventureUnlocked(),motionStages.length-1);renderAdventureMap();showAdventureIntro()}};$('profiles').append(b)});$('leaderboard').innerHTML='';[...profiles].sort((a,b)=>bestFor(b)-bestFor(a)).forEach(p=>{const li=document.createElement('li');li.textContent=`${p.name} · ${bestFor(p)}점`;$('leaderboard').append(li)})}renderProfiles();$('playerPick').onchange=()=>{if(['playing','calibration','paused','stageclear','stageretry'].includes(state)){$('playerPick').value=String(active);return}active=Number($('playerPick').value);loadPlayerPreferences();renderProfiles();if(isAdventure()){adventureIndex=Math.min(adventureUnlocked(),motionStages.length-1);renderAdventureMap();showAdventureIntro()}};
 $('addProfile').onclick=()=>{const name=$('newName').value.trim();if(['playing','calibration','paused','stageclear','stageretry'].includes(state))return;if(profiles.length>=6)return alert('최대 6명까지 가능해요.');profiles.push({id:Date.now(),name:name||'플레이어 '+(profiles.length+1),best:0});active=profiles.at(-1).id;loadPlayerPreferences();$('newName').value='';persist();renderProfiles()};
-$('playTab').onclick=()=>{$('playCards').classList.remove('hidden');$('learnCards').classList.add('hidden');$('playTab').classList.remove('secondary');$('learnTab').classList.add('secondary')};$('learnTab').onclick=()=>{$('learnCards').classList.remove('hidden');$('playCards').classList.add('hidden');$('learnTab').classList.remove('secondary');$('playTab').classList.add('secondary')};document.querySelectorAll('[data-learn]').forEach(card=>card.onclick=()=>openGameCard(card.dataset.learn,false));document.querySelectorAll('#playCards .game-card:not(.disabled)').forEach((card,i)=>card.addEventListener('click',()=>openGameCard(['monster','star','balloon','meteor','adventure','munch','adventure','munch','dance'][i],[0,6,7].includes(i))));$('goBtn').onclick=()=>{$('collectionModal').classList.add('hidden');$('home').classList.add('hidden');$('play').classList.remove('hidden');dockVideo(false);resize()};function openStory(){ $('gameType').value='story';syncGame();$('goBtn').click();showOverlay('🦊 잃어버린 별빛','여우 친구와 함께 영어 미션 12개를 해결하고 마법의 숲을 구해요. 카메라로 시작하세요!',true)}$('storyStartBtn').onclick=openStory;$('quickHome').onclick=()=>$('backBtn').click();$('quickRepeat').onclick=()=>$('repeatEnglish').click();$('backBtn').onclick=()=>{cancelAutoStart();collapse();learnRoundToken++;if('speechSynthesis' in window)speechSynthesis.cancel();state='idle';$('pauseBtn').disabled=true;arena.classList.remove('session-controls');$('play').classList.add('hidden');$('home').classList.remove('hidden');retainCamera();dockVideo(true);$('skipReach').classList.add('hidden');$('startBtn').classList.remove('hidden');$('startBtn').textContent='시작 ▶';showOverlay('별을 잡아라! ⭐','손으로 별을 잡아요.',true)};
+$('playTab').onclick=()=>{$('playCards').classList.remove('hidden');$('learnCards').classList.add('hidden');$('playTab').classList.remove('secondary');$('learnTab').classList.add('secondary')};$('learnTab').onclick=()=>{$('learnCards').classList.remove('hidden');$('playCards').classList.add('hidden');$('learnTab').classList.remove('secondary');$('playTab').classList.add('secondary')};document.querySelectorAll('[data-learn]').forEach(card=>card.onclick=()=>openGameCard(card.dataset.learn,false));document.querySelectorAll('#playCards .game-card:not(.disabled)').forEach((card,i)=>card.addEventListener('click',()=>openGameCard(['go','monster','star','balloon','meteor','adventure','munch','adventure','munch','dance'][i],[0,1,7,8].includes(i))));$('goBtn').onclick=()=>{$('collectionModal').classList.add('hidden');$('home').classList.add('hidden');$('play').classList.remove('hidden');dockVideo(false);resize()};function openStory(){ $('gameType').value='story';syncGame();$('goBtn').click();showOverlay('🦊 잃어버린 별빛','여우 친구와 함께 영어 미션 12개를 해결하고 마법의 숲을 구해요. 카메라로 시작하세요!',true)}$('storyStartBtn').onclick=openStory;$('quickHome').onclick=()=>$('backBtn').click();$('quickRepeat').onclick=()=>$('repeatEnglish').click();$('backBtn').onclick=()=>{cancelAutoStart();collapse();learnRoundToken++;if('speechSynthesis' in window)speechSynthesis.cancel();state='idle';$('pauseBtn').disabled=true;arena.classList.remove('session-controls');$('play').classList.add('hidden');$('home').classList.remove('hidden');retainCamera();dockVideo(true);$('skipReach').classList.add('hidden');$('startBtn').classList.remove('hidden');$('startBtn').textContent='시작 ▶';showOverlay('별을 잡아라! ⭐','손으로 별을 잡아요.',true)};
 function resize(){if(canvas.width!==W)canvas.width=W;if(canvas.height!==H)canvas.height=H}function showOverlay(title,desc,show=true){
  $('overlay').classList.toggle('celebrate',show&&performance.now()<bridgeUntil&&['stageclear','ended'].includes(state));$('overlayTitle').textContent=title;$('overlayDesc').textContent=desc;$('overlay').classList.toggle('hidden',!show)}
 let reach=[null,null],reachSamples=[[],[]],reachStart=0,roundProfile=active,roundMode='solo',combo=[0,0],lastHit=[0,0],floaters=[],meteors=[],body=null,meteorNext=0,meteorShield=0,meteorLives=3,meteorBaseline=null,meteorPassed=0,meteorLast=0;
@@ -485,7 +490,12 @@ function syncGame(){const game=$('gameType').value;$('adventureMap').classList.t
  }
  if($('playMode').selectedOptions[0]?.disabled)$('playMode').value='auto';
  $('peopleReadout').hidden=!autoPlayers();
- $('partnerDifficulty').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerProfileLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('calibrateBtn').classList.toggle('hidden',autoPlayers()||game==='meteor'||game==='munch'||game==='dance'||learning);renderProfiles();if(monsters()){
+ $('partnerDifficulty').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerProfileLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('calibrateBtn').classList.toggle('hidden',autoPlayers()||game==='meteor'||game==='munch'||game==='dance'||learning);renderProfiles();if(isGo()){
+ setText('timer','3:57');setText('score','💧 0');setText('gameTitle','MOVI GO! · 용암 드래곤의 섬');
+ setText('overlayTitle','용암 드래곤의 섬');
+ setText('overlayDesc','1~4명 · 약 4분   루미와 함께 드래곤을 식혀 줘요! 제자리에서 움직이고 음악이 멈추면 얼음!');
+ return
+}if(monsters()){
  $('timer').textContent='1 / 5';$('score').textContent='🌈 0 / 5';$('gameTitle').textContent='🌈 무지개 왕국 구출 작전';
  $('overlayTitle').textContent='🌈 무지개 왕국 구출 작전';
  $('overlayDesc').textContent='슬라임 숲부터 무지개 성까지! 1~4명 함께 · 루미를 따라 안전하게 제자리에서 움직여요.';
@@ -803,7 +813,7 @@ let adventureIndex=0,advCount=0,advTarget=null,advHold=0,advRelease=false,advLas
 function isAdventure(){return $('gameType').value==='adventure'}
 function isDance(){return $('gameType').value==='dance'}
 function isDuoMunch(){return isMunch()&&(coop()||autoPlayers())}
-function needsPose(){if(autoPlayers())return !homeVisible()&&!isMunch();return (['monster','star','balloon'].includes($('gameType').value)&&!homeVisible())||isDance()||$('gameType').value==='meteor'||(multi()&&!isMunch())}
+function needsPose(){if(autoPlayers())return !homeVisible()&&!isMunch();return (['go','monster','star','balloon'].includes($('gameType').value)&&!homeVisible())||isDance()||$('gameType').value==='meteor'||(multi()&&!isMunch())}
 function adventureProfile(){return profiles.find(p=>p.id===active)||profiles[0]}
 function familyQuest(){return isAdventure()&&(coop()||autoPlayers())}
 function questField(){return (autoPlayers()?familyCard:familyQuest())?'familyUnblocked':'motionUnblocked'}
@@ -1082,7 +1092,8 @@ document.addEventListener('visibilitychange',()=>{healthFrame=-1;healthAt=perfor
 window.addEventListener('pagehide',()=>{if(wakeSentinel){wakeSentinel.release().catch(()=>{});wakeSentinel=null}});
 // Shared cues and camera costumes
 const colors=['#ffe17a','#67f4df','#ff91c6','#88caff'];
-function monsters(){return $('gameType').value==='monster'}
+function isGo(){return $('gameType').value==='go'}
+function monsters(){return isGo()||$('gameType').value==='monster'}
 function teamX(i){if(autoPlayers())return lane(i).x;return multi()?(i?(splitX+W)/2:splitX/2):W/2}
 function players(){if(autoPlayers())return ordered;return multi()?[0,1]:[0]}
 function palmList(i){if(autoPlayers())return seat(i)?.palms||[];return multi()?zoneHands(i):hands}
@@ -1219,10 +1230,16 @@ function helpSize(i,now){return gifts[i].boost>now?1.45:1}
 
 // Rainbow rescue: five story worlds, cooperative cues, no knockout or life penalty.
 const MQ=window.MoviMonsterQuest;
+const GO=window.MoviGo;
 const stageMusic=window.MoviStageMusic?.createStageMusic();
 let battle;
 const battleStages=MQ.STAGES;
 function resetBattle(){
+  if(isGo()){
+    battle=GO.create();remaining=GO.duration;lesson=0;
+    if($('bgmEnabled').checked)stageMusic?.reset(2);
+    setText('timer','3:57');setText('score','💧 0');return
+  }
   battle=MQ.createQuest();remaining=135;lesson=0;if($('bgmEnabled').checked)stageMusic?.reset(0);
   setText('score','🌈 0 / 5');setText('timer','1 / 5');
 }
@@ -1279,6 +1296,7 @@ function questBeat(b,dt){
   }catch{}
 }
 function updateBattle(now,dt){
+  if(battle?.go)return updateGo(now,dt);
   const b=battle;if(!b||b.ended)return;
   const c=MQ.cue(b),ids=players().filter(i=>autoPlayers()?now-(seat(i)?.last||0)<850:!!(facePose(i,now)||palmList(i).length));
   const matched=[];
@@ -1290,7 +1308,7 @@ function updateBattle(now,dt){
     if(MQ.observe(a,c.kind,{pose:p,hands:hs,stamp,now,target,elapsed:b.elapsed,easy:difficultyFor(i)!=='hard'}))matched.push(i)
   }
   const events=MQ.stepQuest(b,dt,ids,matched);
-  if($('bgmEnabled').checked&&Number($('bgmVolume').value)>0&&stageMusic?.status().failed)questBeat(b,dt);
+  if($('bgmEnabled').checked&&Number($('bgmVolume').value)>0&&stageMusic?.status().failed&&c.kind!=='freeze')questBeat(b,dt);
   for(const e of events){
     if(e.type==='cue'){speakKo(battleCueSpeech(e.cue,b));playSfx('tick')}
     else if(e.type==='hit'){
@@ -1300,8 +1318,8 @@ function updateBattle(now,dt){
       score+=hitEffect(dest.x,dest.y,c.phase==='boss'?15:8,e.i,48+e.i*70);
       b.shots.push({i:e.i,x:origin.x,y:origin.y,dx:dest.x,dy:dest.y,start:b.t});b.hurt=b.t+.17
     }else if(e.type==='team'){playSfx('clear');b.flash=b.t+1.4}
-    else if(e.type==='assist'){speakKo('괜찮아요. 손을 흔드는 것도 좋아요!')}
-    else if(e.type==='guided'){playSfx('tick')}
+    else if(e.type==='assist'&&c.kind!=='freeze'){speakKo('손을 흔들어 봐!')}
+    else if(e.type==='guided'){playSfx('tick');b.helpUntil=b.t+1.3}
     else if(e.type==='bossBeat'){playSfx('pop')}
     else if(e.type==='gem'){
       for(const i of ids){score+=hitEffect(teamX(i),255,15,i,60+i*70)}
@@ -1451,6 +1469,7 @@ function paintBeast(b,x,y,c=ctx,icon=false){
  }
  c.restore()
 }
+paintBeast({stage:2,t:0,hurt:0,warn:false},160,113,$('goIcon').getContext('2d'),true);
 paintBeast({stage:4,t:0,hurt:0,warn:false},160,113,$('beastIcon').getContext('2d'),true);
 let beastSprite=null,beastSpriteKey='';
 function drawBeastCached(b,x,y){const key=[b.stage,Math.floor(b.t*16),!!b.warn,b.hurt>b.t,canvas.clientWidth,canvas.clientHeight].join(':');if(!beastSprite){beastSprite=document.createElement('canvas');beastSprite.width=beastSprite.height=500}if(key!==beastSpriteKey){const g=beastSprite.getContext('2d');g.clearRect(0,0,500,500);paintBeast(b,250,250,g);beastSpriteKey=key}ctx.drawImage(beastSprite,x-250,y-250)}
@@ -1504,11 +1523,16 @@ function drawLumi(cx,cy,scale,kind,t,accent){
  ctx.save();ctx.translate(cx,cy);
  let lean=kind==='leanLeft'?-14:kind==='leanRight'?14:0;
  const bob=kind==='freeze'?0:kind==='duck'?12*Math.abs(Math.sin(t*2.4)):kind==='spring'?-15*Math.abs(Math.sin(t*3)):3*Math.sin(t*3);
- ctx.translate(lean*Math.sin(t*2),bob);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
+ ctx.translate(lean*(1+.65*Math.sin(t*2)),bob);if(lean)ctx.rotate(lean*.026);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
  function limb(x,y,u,v){ctx.strokeStyle='#29375e';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.strokeStyle='#f9dd8c';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle='#fff4c8';ctx.beginPath();ctx.arc(u,v,6.5,0,7);ctx.fill()}
- let arm=Math.sin(t*3),up=kind==='up'||kind==='spring',wide=kind==='wide',guard=kind==='shield',rot=kind==='rotate';
+ let arm=kind==='freeze'?0:Math.sin(t*3),up=kind==='up'||kind==='spring',wide=kind==='wide',guard=kind==='shield',rot=kind==='rotate';
  const left={x:guard?-10:wide?-50:rot?-34+Math.cos(t*4)*15:-32-arm*9,y:guard?9:up?-42:wide?-3:rot?Math.sin(t*4)*19:8+arm*14};
  const right={x:guard?10:wide?50:rot?34+Math.cos(t*4+Math.PI)*15:32+arm*9,y:guard?9:up?-42:wide?-3:rot?Math.sin(t*4+Math.PI)*19:8-arm*14};
+ if(kind==='climb'||kind==='dance'){left.y=-22+arm*34;right.y=-22-arm*34;left.x=-32;right.x=32}
+ if(kind==='row'){left.x=-25+arm*27;right.x=25+arm*27;left.y=right.y=16+Math.cos(t*3)*9;limb(left.x-26,left.y-16,right.x+27,right.y+17)}
+ if(kind==='push'){left.x=-34-arm*21;right.x=34+arm*21;left.y=right.y=-10}
+ if(kind==='wave'){right.y=-39;right.x=37+arm*19}
+ if(kind==='duck')ctx.scale(1.08,.72);
  limb(-12,24,-21,44+(kind==='march'?Math.sin(t*5)*8:0));limb(12,24,21,44-(kind==='march'?Math.sin(t*5)*8:0));
  limb(-21,4,left.x,left.y);limb(21,4,right.x,right.y);
  // A little original compass-star character, with warm face and tiny cape.
@@ -1550,6 +1574,7 @@ function paintRobotOrCloud(b,x,y,c=ctx,icon=false){
  c.restore()
 }
 function drawBattle(now){
+ if(battle?.go)return drawGo(now);
  const b=battle;if(!b)return;const s=battleStages[b.stage],c=MQ.cue(b),cue=c.kind?MQ.CUES[c.kind]:null;
  ctx.save();rescueScene(b,c);
  // Top ribbon stays narrow; all instructions are shown by icon + one phrase.
@@ -1566,7 +1591,7 @@ function drawBattle(now){
   labelAt(s.gem,480,210,110,s.accent);drawLumi(140,280,1.05,'up',b.t,s.accent);
   pill(480,401,620,64);labelAt(b.stage===4?'다 같이 해냈어요!':'빛을 되찾았어요! 다음 세계로',480,401,28,s.accent,580)
  }else{
-  const teaching=b.elapsed<1.6;
+  const teaching=b.elapsed<.8&&!b.credited.size;
   drawLumi(teaching&&c.phase!=='boss'?480:101,teaching&&c.phase!=='boss'?225:128,teaching&&c.phase!=='boss'?1.7:.82,c.kind,b.t,s.accent);
   if(c.phase==='boss'){
    const p=beastXY();drawBeastCached(b,p.x,p.y);const width=300,ratio=clamp(b.hp/b.max,0,1);pill(480,132,width+12,20,'#192a49d9');if(ratio>0)pill(480-width/2+width*ratio/2,132,width*ratio,12,s.tone)
@@ -1578,13 +1603,14 @@ function drawBattle(now){
   }
   if(!teaching&&c.phase!=='boss'&&c.kind!=='tap'&&c.phase==='travel')labelAt(cue.icon,480,225,72,s.accent);
   if(teaching){pill(480,329,560,44,'#19274ee3');labelAt('루미를 따라 해봐!',480,329,24,'#fff4bc')}
-  pill(480,451,Math.min(830,W-72),62,'#0c1835e9');labelAt(cue.icon+' '+cue.line,480,446,29,'#fff3d3',780);
-  if(b.assistAnnounced&&!b.credited.size)labelAt('손을 흔들어도 좋아요!',480,474,16,s.accent,720);
+  pill(480,451,Math.min(830,W-72),62,'#0c1835e9');labelAt(b.credited.size&&players().every(i=>b.credited.has(i))?(c.kind==='freeze'?'땡! 다시 움직여!':'잘했어! 다음 동작 준비!'):cue.icon+' '+cue.line,480,446,29,'#fff3d3',780);
+  if(c.kind!=='freeze'&&b.assistAnnounced&&!b.credited.size)labelAt('손을 흔들어도 좋아요!',480,474,16,s.accent,720);
   else {const r=clamp(b.elapsed/c.min,0,1);if(r>0)pill(480-195+r*195,480,390*r,5,s.tone)}
   const ids=players();
   for(const i of ids){
    const x=teamX(i),hit=b.credited.has(i);ctx.fillStyle=hit?colors[i]:'#142848bb';ctx.strokeStyle=colors[i];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,515,14,0,7);ctx.fill();ctx.stroke();if(hit)labelAt('✓',x,515,20,'white')
   }
+  if(b.helpUntil>b.t)labelAt('루미가 도와줬어!',480,385,24,'#ffefa1');
   if(b.flash>b.t&&b.teamLinked){
    labelAt('🌈 가족 합체!',480,382,32,'#fff6a0');ctx.lineWidth=4;ctx.beginPath();ctx.arc(480,260,140,0,7);ctx.strokeStyle='#ffdb7fa8';ctx.stroke()
   }
@@ -1599,17 +1625,189 @@ function drawBattle(now){
 
 
 // Background tracks follow the simulation state, including pause and camera loss.
+function updateGo(now,dt){
+ const b=battle,c=MQ.cue(b),samples=[];
+ for(const id of players()){
+  if(autoPlayers()&&now-seat(id).last>800)continue;
+  const pose=facePose(id,now),hands=palmList(id);
+  if(!pose&&!hands.length)continue;
+  const stamp=Math.max(pose?lastPoseSuccess:-1,hands.some(h=>!String(h.id).startsWith('w'))?lastDetect:-1);
+  samples.push({id,pose,hands,stamp,now,easy:difficultyFor(id)!=='hard'});
+ }
+ for(const e of GO.step(b,dt,samples)){
+  if(e.type==='cue'){
+   speakKo(c.kind==='push'&&samples.length>1?'물대포와 방패! 함께 발사!':e.c.voice);
+   if(e.c.kind!=='freeze')playSfx(e.c.first?'pop':'tick');
+  }else if(e.type==='hit'){
+   const i=e.i,src=palmList(i)[0]||facePose(i,now)?.body||{x:teamX(i),y:300};
+   if(c.kind!=='freeze'){
+    if(!e.again)score+=hitEffect(src.x,src.y,10,i,180+i*45);
+    else {score+=2;fxRings.push({x:src.x,y:src.y,hue:180+i*45,life:1})}
+    b.shots.push({i,x:src.x,y:src.y,start:b.t,boss:c.phase==='boss'});
+    if(c.phase==='boss')b.hurt=b.t+.16;
+   }
+  }else if(e.type==='team'){
+   if(c.kind!=='freeze')playSfx('clear');
+  }else if(e.type==='finish'){
+   state='ended';bridgeUntil=now+3500;$('pauseBtn').disabled=true;
+   playSfx('clear');speakKo('드래곤이 시원해졌어! 고마워, 모험대!');
+   showOverlay('용암 드래곤의 섬 완주!', '물방울 '+b.energy+'개  ·  함께 성공 '+b.links+'번  ·  동작 '+b.solved+' / '+b.plan.length,true);
+   $('startBtn').textContent='한 번 더 ▶';retainCamera();
+  }
+ }
+ b.shots=b.shots.filter(s=>b.t-s.start<.65);
+ remaining=Math.max(0,GO.duration-b.t);
+ const sec=Math.ceil(remaining);
+ setText('timer',Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'));setText('score','💧 '+b.energy);
+ if($('bgmEnabled').checked&&Number($('bgmVolume').value)>0&&stageMusic?.status().failed&&c.kind!=='freeze')questBeat(b,dt);
+}
+function islandScene(b,c,phase){
+ const n=c.scene,t=b.t,f=b.elapsed/GO.span,ice=c.kind==='freeze',forest=n<2,party=n===7;
+ const color=ice?'#26479b':forest?'#164d57':party?'#623699':'#8b233f';
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,color+'f5');sky.addColorStop(.29,color+'25');sky.addColorStop(.65,color+'0a');sky.addColorStop(1,'#191430d9');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ function poly(col,...points){
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(...points[0]);for(let k=1;k<points.length;k++)ctx.lineTo(...points[k]);ctx.closePath();ctx.fill()
+ }
+ const path=b.travel;
+ // Layered islands, cut basalt, glowing rivers and passing foliage frame the live video.
+ for(const side of [0,1]){
+  ctx.save();if(side){ctx.translate(W,0);ctx.scale(-1,1)}
+  for(let i=0;i<4;i++){
+   const h=285+i*37+Math.sin(i*4+side*6)*28,x=25+i*38;
+   poly(forest?'#0f625fa3':'#512746ae',[0,476],[x,h],[x+89,476]);
+   poly(forest?'#36afa08a':'#b4525080',[x,h],[x+15,h+120],[x+89,476])
+  }
+  if(forest){
+   for(let i=0;i<9;i++){
+    const r=(i/9+path*.105+side*.43)%1,y=210+r*r*335;
+    ctx.save();ctx.translate(3,y);ctx.rotate(-.86+Math.sin(t*2+i)*.13);ctx.scale(.55+r,.55+r);
+    ctx.fillStyle=i%2?'#55dca6':'#218e82';ctx.beginPath();ctx.ellipse(32,0,48,13,0,0,7);ctx.fill();
+    ctx.fillStyle='#124950';ctx.fillRect(0,-1,69,2);ctx.restore()
+   }
+  }else if(n===2){
+   for(let k=0;k<6;k++){
+    const y=((k*96+path*90)%576)-49;
+    poly('#77425b',[0,y],[51,y+4],[70,y+63],[0,y+93]);poly('#ffc18a',[0,y],[52,y+3],[41,y+15],[0,y+18])
+   }
+  }
+  ctx.restore()
+ }
+ if(n===3||n===4||n===6||n===0){
+  const water=n===0,base=water?426:n===3?415-65*Math.sin(f*Math.PI):424;
+  for(let k=0;k<3;k++){
+   ctx.beginPath();ctx.moveTo(0,H);
+   for(let x=0;x<=W;x+=8)ctx.lineTo(x,base+k*16+Math.sin(x*.021+path*3+k)*9+Math.cos(x*.05-path*2)*4);
+   ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=(water?['#87fff8','#3ecbdd','#225199']:['#ffdf68','#ff7d3a','#c1324d'])[k]+'de';ctx.fill()
+  }
+  if(n===4){
+   const y=398+Math.sin(path*3)*6;
+   poly('#542441',[229,y],[730,y],[675,y+42],[290,y+42]);poly('#ec9959',[229,y],[730,y],[716,y+11],[243,y+11])
+  }
+ }
+ if(n===1||n===0){
+  for(let i=0;i<10;i++){
+   const u=(i*.1+path*.55)%1,y=300+u*u*206,w=40+u*328;
+   for(const d of [-1,1]){ctx.fillStyle='#ffe89aaa';ctx.fillRect(480+d*w-14*u,y,28*u,2+u*4)}
+  }
+ }
+ if(c.kind==='duck'){
+  const y=110+112*Math.sin(Math.PI*f);
+  pill(480,y,960,16,'#59333a');pill(480,y-5,960,5,'#ffa26e');
+  for(let x=80;x<960;x+=160){poly(forest?'#a6ef79':'#ff916a',[x-19,y],[x+13,y],[x+6,y+34])}
+ }
+ if(c.kind.startsWith('lean')){
+  const left=c.kind==='leanLeft';
+  for(let j=0;j<3;j++){const x=left?930-f*328:30+f*328,y=179+76*j;
+   ctx.save();ctx.translate(x,y);ctx.rotate(phase*.4);poly('#ac554f',[-24,4],[-13,-23],[13,-26],[26,11],[4,26]);poly('#ffbd83',[-24,4],[-13,-23],[13,-26],[-5,-9]);ctx.restore()
+  }
+ }
+ if(n===3||n===4){
+  const x=n===3?803:842,y=n===3?192:235;
+  poly('#642642',[x-131,347],[x-31,y],[x+32,y],[x+155,347]);
+  poly('#a4434b',[x-131,347],[x-31,y],[x-55,347]);
+  poly('#ff8645',[x-39,y+12],[x-29,y-3],[x+34,y-3],[x+59,y+37],[x+19,y+22],[x+13,y+65],[x-14,y+21],[x-60,y+55]);
+  pill(x,y,74,13,'#ffe879');
+  for(let j=0;j<10;j++){
+   const r=(t*.69+j*.21)%1;
+   ctx.fillStyle=j%2?'#ff793e':'#ffde77';ctx.beginPath();ctx.arc(x+Math.sin(j*9)*94*r,y-111*Math.sin(r*3.14),6-3*r,0,7);ctx.fill()
+  }
+ }
+ if(n>=5){
+  const scale=n===5?.66:n===6?.89:.61;
+  ctx.save();ctx.translate(802,216+(ice?0:Math.sin(phase)*6));ctx.scale(scale,scale);drawBeastCached(b,0,0);ctx.restore();
+  if(n===5)labelAt(ice?'!':'Z z z',818,110,30,'#c2faff');
+ }
+ for(let j=0;j<28;j++){
+  const x=(j*193+43)%W,y=party?(13*j+t*133)%H:530-((j*57+(ice?0:path)*35)%530);
+  if(x>190&&x<770&&!party)continue;
+  ctx.fillStyle=party?colors[j%4]:ice?'#9ef9ff':forest?'#f2ffc7':'#ffb967';
+  ctx.fillRect(x,y,party?8:4,party?12:4)
+ }
+ if(ice){ctx.strokeStyle='#b4f9ff';ctx.lineWidth=12;ctx.strokeRect(0,0,W,H)}
+}
+function drawGo(now){
+ const b=battle,c=MQ.cue(b),k=c.kind,ice=k==='freeze',beat=b.t/GO.beat,phase=beat*Math.PI;
+ const pulse=1-beat%1,ids=players(),hit=b.credited.size>0,all=hit&&ids.every(i=>b.credited.has(i));
+ const team=b.flash>b.t&&b.teamLinked,split=k==='push'&&ids.length>1;
+ ctx.save();islandScene(b,c,phase);
+ if(team||c.scene===7){
+  ctx.save();ctx.lineWidth=7;ctx.lineCap='round';
+  ['#ff7290','#ffae64','#ffed72','#76efbe','#7ccaff','#aa94ff'].forEach((col,j)=>{
+   ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(246,291+j*8);ctx.quadraticCurveTo(480,-65+j*8,714,291+j*8);ctx.stroke()
+  });ctx.restore();
+ }
+ const hx=k==='leanRight'?210:126,hy=252+(ice?0:Math.sin(phase)*6);
+ ctx.save();ctx.translate(hx,hy);ctx.fillStyle='#27143e8c';ctx.beginPath();ctx.arc(0,0,91,0,7);ctx.fill();ctx.strokeStyle=ice?'#8affff':'#fff3ac';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+ drawLumi(hx,hy,1.34+(ice?0:.085*pulse),k,ice?0:phase/3,'#f28261');
+ for(const s of b.shots){
+  const p=(b.t-s.start)/.65,dx=s.boss?796:480,dy=s.boss?220:76;
+  const x=s.x+(dx-s.x)*p,y=s.y+(dy-s.y)*p-70*Math.sin(Math.PI*p);
+  ctx.fillStyle='#63e4ff';ctx.strokeStyle='#d0ffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,s.boss?19:10,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='white';ctx.beginPath();ctx.arc(x-4,y-4,3,0,7);ctx.fill()
+ }
+ if(b.t-b.waterAt<1.3){
+  const age=(b.t-b.waterAt)/1.3;
+  ctx.save();ctx.globalAlpha=1-age;
+  for(let i=0;i<16;i++){
+   ctx.fillStyle=i%2?'#61e1ff':'#bdfffb';ctx.beginPath();
+   ctx.arc(802+Math.cos(i*2.4)*age*142,210+Math.sin(i*2.4)*age*142+age*age*66,8,0,7);ctx.fill()
+  }
+  ctx.restore()
+ }
+ if(b.t-b.shieldAt<1.65){
+  for(const i of ids){const p=facePose(i,now)?.body||{x:teamX(i),y:290};ctx.lineWidth=6;ctx.strokeStyle='#acfff1';ctx.fillStyle='#4eefff44';ctx.beginPath();ctx.arc(p.x,p.y,94,0,7);ctx.fill();ctx.stroke()}
+ }
+ pill(480,71,346,52,'#151632e8');labelAt((c.scene+1)+' / 8   '+c.place,480,67,22,'#fff3b7',318);
+ for(let n=0;n<8;n++)pill(354+n*36,87,31,5,n<=c.scene?'#63f4d1':'#68718f');
+ if(team) {pill(480,363,278,48);labelAt('무지개 합체!',480,362,30,'#ffed80')}
+ else if(c.first&&b.elapsed<2){pill(480,365,328,43);labelAt(c.title,480,365,23,'#fff3a6')}
+ else if(!hit&&!ice&&b.elapsed>2.3&&ids.some(i=>difficultyFor(i)!=='hard')){pill(480,365,332,42);labelAt('손을 흔들어도 좋아!',480,365,23)}
+ const next=b.plan[b.at+1],endSoon=b.elapsed>GO.span-GO.beat*3;
+ const line=split?'물대포와 방패!':ice?(hit?'조금만 더… 얼음!':'쉿! 얼음!'):all&&!GO.rolling.has(k)?'성공! 다음 동작 준비!':c.line;
+ pill(480,441,590,89,ice?'#114875f7':'#15162ff2');
+ labelAt(line,480,427,32,all?'#7cf8d7':'#fff6e0',550);
+ const sub=split?ids.map((id,j)=>(id+1)+'P '+(j%2?'방패':'발사')).join('   '):ice?'음악이 들리면 다시 출발!':next&&endSoon?'다음은  '+next.line:hit&&GO.rolling.has(k)?'좋아! 계속 움직여!':'루미를 따라 해 봐!';
+ labelAt(sub,480,460,19,ice?'#cffaff':'#b9ceef',535);
+ for(let j=0;j<12;j++){const beatIn=b.elapsed/GO.beat;const lit=j<=beatIn;
+  pill(337+j*26,486,21,lit&&Math.floor(beatIn)===j?10:6,lit?'#67f5dc':'#6a627c')}
+ for(const i of ids){const x=teamX(i);pill(x,517,94,30);labelAt((i+1)+'P '+(b.credited.has(i)?'✓':b.actors[i].hits),x,517,19,colors[i])}
+ if(handTimerFrozen){pill(480,270,460,66);labelAt('카메라 앞에 서면 이어져요',480,270,26)}
+ ctx.restore()
+}
+
 function syncStageMusic(now){
  if(!stageMusic)return;
  const playing=monsters()&&!homeVisible()&&state==='playing'&&!handTimerFrozen&&!document.hidden&&!!battle&&!battle.ended;
  const c=battle?MQ.cue(battle):null;
  stageMusic.sync({currentStage:battle?.stage||0,playing,musicEnabled:$('bgmEnabled').checked,
   volume:(Number($('bgmVolume').value)||0)/100,speaking:!!window.speechSynthesis?.speaking,now,
-  phase:c?.phase,elapsed:battle?.elapsed||0,phaseDuration:c?.min||8})
+  phase:c?.phase,elapsed:battle?.elapsed||0,phaseDuration:c?.min||8,transport:battle?.go?battle.t:null,quiet:c?.kind==='freeze'&&(battle.go||!battle.credited.size)})
 }
 document.addEventListener('click',e=>{
  if(!e.isTrusted||!stageMusic||!$('bgmEnabled').checked)return;
- if(monsters()||e.target.closest?.('.beast-card'))stageMusic.unlock(battle&&state==='playing'?battle.stage:0)
+ if(monsters()||e.target.closest?.('.beast-card'))stageMusic.unlock(e.target.closest?.('.go-card')?2:battle&&state==='playing'?battle.stage:isGo()?2:0)
 },true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stageMusic?.pause()});
 window.addEventListener('pagehide',()=>stageMusic?.pause());
@@ -1657,5 +1855,5 @@ function loop(now){
  draw(now);
 }
 $('playMode').addEventListener('change',()=>{splitX=W/2;tracks=[];$('calib').textContent='위치 보정 전'});$('gameType').onchange=()=>{reach=[null,null];syncGame();if(['playing','paused','calibration','stageclear','stageretry'].includes(state)){learnRoundToken++;if('speechSynthesis' in window)speechSynthesis.cancel();state='idle';retainCamera();$('skipReach').classList.add('hidden');$('startBtn').classList.remove('hidden');showOverlay('게임 변경 완료','시작하세요.',true)}reset()};$('playMode').onchange=()=>{cancelAutoStart();clearParty();syncGame();if(state==='idle'&&stream)prepareReadyModels();$('partnerProfileLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerDifficulty').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());$('partnerLabel').classList.toggle('hidden',autoPlayers()||!multi()||isMunch());reach=[null,null];if((isMunch()||monsters())&&state==='idle'){syncGame();return}if(isAdventure()&&state==='idle'){adventureIndex=Math.min(adventureUnlocked(),motionStages.length-1);renderAdventureMap();showAdventureIntro();return}if(state==='playing'||state==='paused'){learnRoundToken++;if('speechSynthesis' in window)speechSynthesis.cancel();state='idle';retainCamera();$('skipReach').classList.add('hidden');$('startBtn').classList.remove('hidden');showOverlay('모드 변경 완료','다시 시작하세요.',true)}reset()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){if('speechSynthesis' in window)speechSynthesis.cancel();state='paused';pauseReason='hidden';lastTime=0;showOverlay('게임 일시정지','다시 화면으로 돌아오면 계속하기를 눌러주세요.',true);$('startBtn').textContent='계속하기';$('pauseBtn').textContent='계속하기'}});window.addEventListener('pagehide',()=>{motionEnabled=false;stopCamera()});window.addEventListener('pageshow',e=>{if(!stream&&state==='paused')$('tracking').textContent='카메라를 다시 시작해 주세요';if(e.persisted&&!autoMotionStopped&&!document.hidden&&!$('home').classList.contains('hidden'))enableMotion(true)});document.querySelectorAll('.game-card:not(.disabled)').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});diagReset();syncGame();syncViewportOrientation();window.addEventListener('resize',syncViewportOrientation,{passive:true});window.addEventListener('orientationchange',syncViewportOrientation,{passive:true});orientationAPI?.addEventListener?.('change',syncViewportOrientation);video.addEventListener('resize',()=>{if(stream)refreshRotationTracking()});requestAnimationFrame(loop);if(!document.hidden)enableMotion(true);else document.addEventListener('visibilitychange',function autoStart(){if(!document.hidden){document.removeEventListener('visibilitychange',autoStart);if(!autoMotionStopped&&!stream)enableMotion(true)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing'){if('speechSynthesis' in window)speechSynthesis.cancel();state='paused';pauseReason='hidden';lastTime=0;showOverlay('게임 일시정지','다시 화면으로 돌아오면 계속하기를 눌러주세요.',true);$('startBtn').textContent='계속하기';$('pauseBtn').textContent='계속하기'}});window.addEventListener('pagehide',()=>{motionEnabled=false;stopCamera()});window.addEventListener('pageshow',e=>{if(!stream&&state==='paused')$('tracking').textContent='카메라를 다시 시작해 주세요';if(e.persisted&&!autoMotionStopped&&!document.hidden&&!$('home').classList.contains('hidden'))enableMotion(true)});document.querySelectorAll('.game-card:not(.disabled)').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});diagReset();syncGame();syncViewportOrientation();if(window.location?.hash==='#go')openGameCard('go',true);window.addEventListener('resize',syncViewportOrientation,{passive:true});window.addEventListener('orientationchange',syncViewportOrientation,{passive:true});orientationAPI?.addEventListener?.('change',syncViewportOrientation);video.addEventListener('resize',()=>{if(stream)refreshRotationTracking()});requestAnimationFrame(loop);if(!document.hidden)enableMotion(true);else document.addEventListener('visibilitychange',function autoStart(){if(!document.hidden){document.removeEventListener('visibilitychange',autoStart);if(!autoMotionStopped&&!stream)enableMotion(true)}});
 </script></body></html>

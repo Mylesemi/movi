@@ -63,7 +63,7 @@
       select(i);pause();++epoch;pending=false;priming=false;blocked=false;
       try{audio.currentTime=0}catch(_){}
     }
-    function sync({currentStage=0,playing=false,musicEnabled=true,volume=.62,speaking=false,now=0,phase='',elapsed=0,phaseDuration=8}={}){
+    function sync({currentStage=0,playing=false,musicEnabled=true,volume=.62,speaking=false,now=0,phase='',elapsed=0,phaseDuration=8,transport=null,quiet=false}={}){
       enabled=!!musicEnabled;
       if(!playing||!enabled){if(active||(!enabled&&priming)||(!priming&&audio&&!audio.paused))pause();lastAt=now;return}
       select(currentStage);active=true;
@@ -71,6 +71,13 @@
       const endFade=phase==='clear'?clamp((phaseDuration-elapsed)/.9,0,1):1;
       const target=clamp(Number(volume)||0,0,1)*(speaking?.34:1)*endFade;
       audio.volume=clamp(audio.volume+(target-audio.volume)*(1-Math.exp(-dt*9)),0,1);
+      // 64-beat loop. Correct drift after resume, dropped frames or a late load.
+      audio.muted=quiet;
+      if(Number.isFinite(transport)&&audio.readyState>=2&&!audio.seeking){
+        const length=64*60/TRACKS[stage].bpm, pos=transport%length;
+        const d=Math.abs(audio.currentTime-pos);
+        if(d>.105&&Math.abs(length-d)>.105){try{audio.currentTime=pos}catch{}}
+      }
       play();
     }
     function status(){return {stage,active,blocked,failed,pending,paused:!audio||audio.paused,track:TRACKS[stage]?.title||'',volume:audio?.volume||0}}

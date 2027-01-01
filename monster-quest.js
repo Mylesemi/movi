@@ -31,11 +31,11 @@
   function plan(stage){
     const s=STAGES[stage];
     return [
-      { phase:'intro',kind:null,min:7,max:7 },
-      ...s.travel.map(kind=>({phase:'travel',kind,min:11,max:14})),
-      ...s.obstacle.map(kind=>({phase:'obstacle',kind,min:11,max:14})),
-      ...s.boss.map(kind=>({phase:'boss',kind,min:11,max:15})),
-      {phase:'clear',kind:null,min:8,max:8}
+      { phase:'intro',kind:null,min:4,max:4 },
+      ...s.travel.map(kind=>({phase:'travel',kind,min:4,max:6})),
+      ...s.obstacle.map(kind=>({phase:'obstacle',kind,min:4,max:6})),
+      ...s.boss.map(kind=>({phase:'boss',kind,min:4,max:6})),
+      {phase:'clear',kind:null,min:5,max:5}
     ];
   }
   function actor(){return {hits:0,blocks:0,guard:false,up:0,base:null,motion:emptyMotion(),target:null};}
@@ -52,7 +52,7 @@
     const c=cue(b);
     if(b.needCue){events.push({type:'cue',cue:c,stage:b.stage});b.needCue=false;}
     b.t+=dt;b.elapsed+=dt;b.stageTime+=dt;
-    if(c.kind&&b.elapsed>=1.6){
+    if(c.kind){
       for(const i of new Set(matched)){
         if(!ids.includes(i)||!b.actors[i]||b.credited.has(i))continue;
         b.credited.add(i);b.actors[i].hits++;
@@ -60,13 +60,13 @@
         b.hurt=b.t+.16;events.push({type:'hit',i,kind:c.kind});
       }
       if(ids.length>1&&ids.every(i=>b.credited.has(i))&&!b.teamLinked){b.teamLinked=true;b.flash=b.t+1.2;events.push({type:'team'});}
-      if(b.elapsed>=7&&!b.credited.size&&!b.assistAnnounced){b.assistAnnounced=true;events.push({type:'assist'});}
+      if(b.elapsed>=3&&!b.credited.size&&!b.assistAnnounced){b.assistAnnounced=true;events.push({type:'assist'});}
     }
     // Nobody is penalized for being little or for leaving the camera frame.
-    // Travel hazards gain guided help; a boss requires one genuine movement.
+    // Lumi can clear a stalled obstacle. Assisted steps never count as player hits.
     const done=!c.kind?b.elapsed>=c.min:
       b.elapsed>=c.min&&b.credited.size>0 ||
-      c.phase!=='boss'&&b.elapsed>=c.max;
+      b.elapsed>=c.max;
     if(!done)return events;
     if(c.kind&&!b.credited.size){events.push({type:'guided'});b.guideHelp=true;}
     if(c.phase==='boss'){b.hp=Math.max(0,b.hp-1);events.push({type:'bossBeat',hp:b.hp});}
@@ -102,7 +102,7 @@
       }
       m.lastStamp=stamp;m.frames++;
       if(!m.base)m.base={x:center.x,y:center.y,head:head?.y??center.y,handY:p.y};
-      if(elapsed<1.6){m.base.x=.8*m.base.x+.2*center.x;m.base.head=.8*m.base.head+.2*(head?.y??center.y);m.base.y=.8*m.base.y+.2*center.y;}
+      // Keep the first neutral sample so an early duck is not averaged away.
       if(m.prev){
         const handMove=Math.hypot(p.x-m.prev.x,p.y-m.prev.y),bodyMove=Math.hypot(center.x-m.prev.cx,center.y-m.prev.cy);
         // Reject impossible hand-track swaps; smooth tiny landmark jitter.
@@ -113,7 +113,7 @@
       m.prev={x:p.x,y:p.y,cx:center.x,cy:center.y};
       m.loX=Math.min(m.loX,p.x);m.hiX=Math.max(m.hiX,p.x);m.loY=Math.min(m.loY,p.y);m.hiY=Math.max(m.hiY,p.y);m.xRange=m.hiX-m.loX;m.yRange=m.hiY-m.loY;
     }
-    if(elapsed<1.6||m.frames<2)return false;
+    if(m.frames<2)return false;
     const headY=head?.y??center.y,fac=easy?.83:1,raised=palms.some(h=>head?h.y<head.y+22:h.y<m.base.handY-Math.max(20,span*.24));
     const both=palms.length===2;
     const moved=m.path>Math.max(31,span*.48)*fac&&(m.xRange>18||m.yRange>18);
@@ -134,12 +134,14 @@
       case 'shield':match=both&&Math.hypot(palms[0].x-palms[1].x,palms[0].y-palms[1].y)<span*.9&&(!sh||Math.abs(average(palms[0],palms[1]).y-sh.y)<span*1.1)||raised;break;
       case 'rotate':match=m.path>Math.max(52,span*.85)*fac&&m.xRange>18&&m.yRange>15;break;
       case 'up':match=raised;break;
-      case 'push':match=moved;break;
+      case 'push':case 'dance':match=moved;break;
+      case 'climb':match=moved&&m.yRange>Math.max(22,span*.35)*fac;break;
+      case 'row':match=moved&&m.xRange>Math.max(24,span*.4)*fac;break;
       case 'wide':match=both&&Math.abs(palms[0].x-palms[1].x)>span*1.55||m.xRange>Math.max(36,span*.65);break;
     }
     // After a brief demonstration an easy wave always helps, even seated or
     // when only one hand is visible. This is not a time-based automatic win.
-    return match||(elapsed>=7&&(wave||moved));
+    return match||(kind!=='freeze'&&elapsed>=3&&(wave||moved));
   }
   return {STAGES,CUES,plan,createQuest,stepQuest,cue,observe,resetActorMotion};
 });

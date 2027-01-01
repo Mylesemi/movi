@@ -7,7 +7,7 @@ for(const [id,value] of Object.entries({gameType:'star',difficulty:'easy',partne
 const storage={};let now=1000,calls=0,stopped=0,alerts=0;let reject=process.argv.includes('--deny');
 const musicModule=require('../stage-music.js');
 const mockAudio={paused:true,volume:0,currentTime:0,src:'',load(){this.currentTime=0},pause(){this.paused=true},play(){this.paused=false;return Promise.resolve()},addEventListener(){}};
-const window={addEventListener(){},top:null,self:null,MoviMonsterQuest:require('../monster-quest.js'),MoviStageMusic:{createStageMusic:()=>musicModule.createStageMusic({makeAudio:()=>mockAudio})}};
+const window={addEventListener(){},top:null,self:null,MoviGo:require('../movi-go.js'),MoviMonsterQuest:require('../monster-quest.js'),MoviStageMusic:{createStageMusic:()=>musicModule.createStageMusic({makeAudio:()=>mockAudio})}};
 const scope={Path2D:class{constructor(d){}},document:{getElementById:id=>elements[id]||null,createElement:()=>element(''),querySelectorAll:()=>[],addEventListener(){},documentElement:element('root'),hidden:false},window,screen:{orientation:{}},navigator:{userAgent:'test',mediaDevices:{async getUserMedia(){calls++;if(reject)throw Object.assign(new Error('denied'),{name:'NotAllowedError'});return {getTracks:()=>[{stop(){stopped++}}]}}}},performance:{now:()=>now},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},console,MutationObserver:class{observe(){}},setTimeout(){},requestAnimationFrame(){},innerWidth:412,innerHeight:915,Math,Date,URL,Blob,alert(){alerts++}};
 scope.window.isSecureContext=true;elements.play.classList.add('hidden');vm.createContext(scope);vm.runInContext(src,scope);
 const run=x=>vm.runInContext(x,scope);
@@ -36,6 +36,22 @@ const run=x=>vm.runInContext(x,scope);
  assert.equal(run('state'),'ended');assert.equal(run('battle.gems.length'),5);assert.equal(run('battle.won'),true);assert.deepEqual([...musicStages],[0,1,2,3,4]);assert.equal(mockAudio.paused,true);
  assert.deepEqual([...stages],[0,1,2,3,4]);assert(phases.has('boss')&&phases.has('clear')&&phases.has('travel')&&phases.has('obstacle'));
  assert(elements.overlayTitle.textContent.includes('무지개 왕국'));
+ // Run the island with changing camera seats and real gesture classification.
+ run("$('gameType').value='go';reset();state='playing';ordered=[0,1,2,3]");
+ const island=new Set();let frames=0,silence=false;
+ while(run("state==='playing'")&&frames++<1100){
+   now+=250;
+   run("party=mockSeats();for(const s of party)s.palms[0].x+=Math.floor(performance.now()/250)%2*66;lastDetect=lastPoseSuccess=performance.now();updateBattle(performance.now(),.25);syncStageMusic(performance.now())");
+   if(frames===120)run('ordered=[0]');
+   if(frames===200)run('ordered=[0,1,2,3]');
+   if(frames%4===0)run("drawBattle(performance.now())");
+   if(mockAudio.muted)silence=true;
+   island.add(run('MQ.cue(battle).scene'));
+ }
+ assert.equal(island.size,8);assert.equal(run('state'),'ended');assert(mockAudio.paused&&silence);
+ assert(run('battle.energy>0&&battle.links>0'));assert(elements.overlayTitle.textContent.includes('완주'));
+ run("reset();state='playing'");assert.equal(run('battle.at'),0);assert.equal(run('battle.energy'),0);
+ console.log('PASS: MOVI GO island, real gesture logic, music freeze, family link, retry');
  // Other games remain independent.
  for(const game of ['star','balloon','meteor','adventure','munch','dance']){
    run("$('gameType').value="+JSON.stringify(game)+";reset();state='playing';draw(performance.now())");

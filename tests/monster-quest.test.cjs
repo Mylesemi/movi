@@ -9,7 +9,7 @@ test('five distinct original worlds, each with intro, travel, obstacle, boss and
  assert.equal(new Set(q.STAGES.map(s=>s.beast)).size,5);
  for(let stage=0;stage<5;stage++){
   const p=q.plan(stage);assert.equal(p[0].phase,'intro');assert.equal(p.at(-1).phase,'clear');
-  const min=p.reduce((n,c)=>n+c.min,0);assert(min>=120&&min<180);
+  const min=p.reduce((n,c)=>n+c.min,0);assert(min>=45&&min<60);
   assert.equal(p.filter(c=>c.phase==='travel').length,3);assert.equal(p.filter(c=>c.phase==='obstacle').length,3);
   assert(p.filter(c=>c.phase==='boss').length>=4);
   for(const c of p.filter(x=>x.kind))assert(q.CUES[c.kind]);
@@ -21,22 +21,23 @@ for(let n=1;n<=4;n++)test(n+' player(s) complete all five stages cooperatively w
  assert(b.won,'final win');assert.deepEqual([...visited],[0,1,2,3,4]);assert.deepEqual(gems,[0,1,2,3,4]);assert.equal(b.gems.length,5);assert.equal(events.filter(e=>e.type==='stage').length,4);
  assert.equal(events.filter(e=>e.type==='victory').length,1);assert.equal(events.filter(e=>e.type==='team').length,n>1?51:0);
  assert.equal(events.filter(e=>e.type==='hit').length,n*51);
- assert(b.t>=600&&b.t<730);
+ assert(b.t>=240&&b.t<260);
  assert.deepEqual(q.stepQuest(b,1,ids,ids),[]);
 });
-test('missed travel is guided but a boss cannot auto-complete without real motion',()=>{
- const b=q.createQuest();const events=advance(b,[0],[],7);assert.equal(q.cue(b).phase,'travel');
- const help=advance(b,[0],[],14);assert(help.some(e=>e.type==='guided'));assert.equal(b.actors[0].hits,0);
- while(q.cue(b).phase!=='boss')advance(b,[0],[],14);
- const hp=b.hp;advance(b,[0],[],45);assert.equal(b.hp,hp);assert.equal(q.cue(b).phase,'boss');
- const done=advance(b,[0],[0],.25);assert(done.some(e=>e.type==='bossBeat'));assert.equal(b.hp,hp-1);
+test('Lumi guides a stalled boss after six seconds without granting a hit',()=>{
+ const b=q.createQuest();advance(b,[0],[],4);assert.equal(q.cue(b).phase,'travel');
+ const help=advance(b,[0],[],6);assert(help.some(e=>e.type==='guided'));assert.equal(b.actors[0].hits,0);
+ advance(b,[0],[],30);assert.equal(q.cue(b).phase,'boss');
+ const hp=b.hp;advance(b,[0],[],5.75);assert.equal(b.hp,hp);
+ const done=advance(b,[0],[],.25);assert(done.some(e=>e.type==='guided'));assert.equal(b.hp,hp-1);
+ assert(!done.some(e=>e.type==='hit'));assert.equal(b.actors[0].hits,0);
 });
 test('player leaves and another contributes without resizing health or duplicate credit',()=>{
- const b=q.createQuest();advance(b,[0,1,2,3],[],7);
+ const b=q.createQuest();advance(b,[0,1,2,3],[],4);
  const e=advance(b,[0,1,2,3],[0,1,1,3],2);
  assert.equal(e.filter(x=>x.type==='hit').length,3);
  assert.equal(b.credited.size,3);
- advance(b,[0,1],[0,1],10);assert.equal(b.actors[0].hits,1);assert.equal(b.actors[1].hits,1);
+ advance(b,[0,1],[0,1],2);assert.equal(b.actors[0].hits,1);assert.equal(b.actors[1].hits,1);
  assert.equal(b.at,2);assert.equal(b.max,4);
 });
 function sample(actor,kind,frames,{elapsed=2,pose=true,target=null}={}){
